@@ -12,6 +12,8 @@ Except where otherwise noted, content on this site is licensed under a
 <img src="https://mirrors.creativecommons.org/presskit/icons/by.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;">
 <img src="https://mirrors.creativecommons.org/presskit/icons/sa.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;">
 
+## Colophon
+
 ### Static Site Generator
 
 This website was made with [Quarto](https://quarto.org) v.{{< version >}}. Quarto v.1.4 (and later) is licensed under the [MIT License](https://github.com/quarto-dev/quarto-cli/blob/main/COPYRIGHT).\
