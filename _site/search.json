@@ -21,18 +21,11 @@
     "text": "LinkedIn\n  \n  \n    \n     Github\n  \n  \n    \n     Email\n  \n  \n    \n     Hyperpyrus\n  \n\n  \n  \nI graduated in mathematics from São Paulo State University in 2016 and currently I am working as a R Shiny Developer at Appsilon.\nFor a more detailed view of my work experience, you can take a look at my English CV or my Portuguese CV.\nDue to my job, I am always reading and learning about software engineering, computer science, data science, statistics, and project management. I wanted to write down what I’ve learned and share it publicly, so creating a blog seemed the best way to do it.\nR is my main programming language, so you can expect the majority of my blog posts to be using it for code blocks examples. However, I want this website to be useful for every developer that might open it (including myself!), so I’ll do my best to make the content accessible to everyone.\nThat’s it about me and this website. Thanks for coming! And keep on keeping on."
   },
   {
-    "objectID": "about/about.html#about-me",
-    "href": "about/about.html#about-me",
+    "objectID": "about/about.html#digital-garden",
+    "href": "about/about.html#digital-garden",
     "title": "",
-    "section": "About me",
-    "text": "About me\nAfter telling you what I do, maybe you want to know who I am!\nIf so, check my digital garden: Hyperpyrus. There you will find my notes and thoughts about almost everything and read about The Life and Opinions of Leonardo Kamogawa, Gentleman."
-  },
-  {
-    "objectID": "about/about.html#about-this-website",
-    "href": "about/about.html#about-this-website",
-    "title": "",
-    "section": "About this website",
-    "text": "About this website\nThis website has two purposes: to showcase my professional abilities (selfish) and to share useful knowledge to everyone (altruistic).\nDespite the antithesis, I think that these two reasons are good enough to start a professional blog. And I recommend you to start one too!"
+    "section": "Digital Garden",
+    "text": "Digital Garden\nIf you want to read my raw notes and personal essays about different topics, check out my digital garden: Hyperpyrus. There you will be able to know about The Life and Opinions of Leonardo Kamogawa, Gentleman."
   },
   {
     "objectID": "license/license.html",
@@ -40,13 +33,6 @@
     "title": "Licenses",
     "section": "",
     "text": "Except where otherwise noted, content on this site is licensed under a CC BY-SA 4.0 License."
-  },
-  {
-    "objectID": "about/about.html#digital-garden",
-    "href": "about/about.html#digital-garden",
-    "title": "",
-    "section": "Digital Garden",
-    "text": "Digital Garden\nIf you want to read my raw notes and personal essays about different topics, check out my digital garden: Hyperpyrus. There you will be able to know about The Life and Opinions of Leonardo Kamogawa, Gentleman."
   },
   {
     "objectID": "license/license.html#colophon",

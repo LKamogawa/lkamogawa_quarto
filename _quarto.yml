@@ -13,7 +13,7 @@ website:
 
   repo-url: https://github.com/LKamogawa/lkamogawa_quarto
   repo-link-target: _blank
-  repo-branch: published
+  repo-branch: main
   repo-actions: source
   open-graph: true
   twitter-card: true
