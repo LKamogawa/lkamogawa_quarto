@@ -100,3 +100,110 @@ Note that there are five types of callouts, including:
 - [ ] This is not.
 
 :::
+
+## Tables
+
+### Markdown
+
+::: {#tbl-markdown}
+
+| Left | Center | Right |
+|:-----|:------:|------:|
+| One  |  Two   |   3.0 |
+| Four |  Five  |  60.5 |
+
+Placeholder caption of a Markdown table.
+:::
+
+@tbl-markdown is a cross-reference to a table.
+
+### From R code
+
+```{r}
+#| label: tbl-penguins
+#| tbl-cap: "Placeholder caption of a table made with R."
+aggregate(cbind(bill_len, bill_dep) ~ species, data = penguins, FUN = mean) |>
+  knitr::kable(digits = 1, col.names = c("Species", "Bill length (mm)", "Bill depth (mm)"))
+```
+
+## Executed code
+
+The code of this chunk is folded.
+
+```{r}
+#| label: fig-penguins
+#| echo: true
+#| fig-cap: "Placeholder caption of a figure made with R."
+#| fig-alt: "Scatter chart of bill length against bill depth for three penguin species. Each species forms its own cluster, and within each one longer bills are also deeper."
+library(ggplot2)
+
+ggplot(penguins, aes(bill_len, bill_dep, colour = species)) +
+  geom_point() +
+  labs(x = "Bill length (mm)", y = "Bill depth (mm)", colour = "Species")
+```
+
+@fig-penguins is a cross-reference to a figure. This chunk shows text output:
+
+```{r}
+#| echo: true
+#| code-fold: false
+summary(penguins$bill_len)
+```
+
+## Equations
+
+Inline: $e^{i\pi} + 1 = 0$. On its own line:
+
+$$
+\bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i
+$$ {#eq-mean}
+
+@eq-mean is a cross-reference to an equation.
+
+## Quotes
+
+> Placeholder of a simple block quote. It has a second sentence, to be longer than one line on most screens.
+
+::: {#quo-example}
+
+> Placeholder of a quote with a caption.
+
+Placeholder caption of a quote.
+:::
+
+@quo-example is a cross-reference to a quote.
+
+## Videos
+
+::: {#vid-example}
+
+{{< video https://www.youtube.com/watch?v=mniKDlDNJnI title="Placeholder video" >}}
+
+Placeholder caption of a video.
+:::
+
+@vid-example is a cross-reference to a video.
+
+## Margin content
+
+::: {.column-margin}
+Placeholder text in the margin.
+:::
+
+The text on the side is margin content. [This is an aside.]{.aside}
+
+## Embedded files
+
+These examples use the `embedio` extension.
+
+### Audio
+
+{{< audio audio.mp3 caption="Placeholder caption of a sound." download-link="true" >}}
+
+### PDF
+
+{{< pdf ../../resources/cv/leonardo-kamogawa-cv-data-scientist.pdf height="400px" >}}
+
+### Webpage
+
+{{< html embed.html height="200px" >}}

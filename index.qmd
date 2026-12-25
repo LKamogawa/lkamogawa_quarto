@@ -8,7 +8,7 @@ listing:
   id: home-list
   contents: 
     - title: About
-      path: about/about.qmd
+      path: about/index.qmd
     - title: Blog
       path: blog/index.qmd
   sort: false

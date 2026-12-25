@@ -119,6 +119,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <style>html{ scroll-behavior: smooth; }</style>
 <meta name="quarto:status" content="draft">
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../../resources/styles/fonts.css">
 <meta property="og:title" content="Theme page – Leonardo Kamogawa’s website">
@@ -156,7 +185,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../about/about.html"> 
+    <a class="nav-link" href="../../about/index.html"> 
 <span class="menu-text">About</span></a>
   </li>  
   <li class="nav-item">
@@ -210,6 +239,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#important" id="toc-important" class="nav-link" data-scroll-target="#important">Important</a></li>
   </ul></li>
   <li><a href="#lists" id="toc-lists" class="nav-link" data-scroll-target="#lists">Lists</a></li>
+  <li><a href="#tables" id="toc-tables" class="nav-link" data-scroll-target="#tables">Tables</a>
+  <ul class="collapse">
+  <li><a href="#markdown" id="toc-markdown" class="nav-link" data-scroll-target="#markdown">Markdown</a></li>
+  <li><a href="#from-r-code" id="toc-from-r-code" class="nav-link" data-scroll-target="#from-r-code">From R code</a></li>
+  </ul></li>
+  <li><a href="#executed-code" id="toc-executed-code" class="nav-link" data-scroll-target="#executed-code">Executed code</a></li>
+  <li><a href="#equations" id="toc-equations" class="nav-link" data-scroll-target="#equations">Equations</a></li>
+  <li><a href="#quotes" id="toc-quotes" class="nav-link" data-scroll-target="#quotes">Quotes</a></li>
+  <li><a href="#videos" id="toc-videos" class="nav-link" data-scroll-target="#videos">Videos</a></li>
+  <li><a href="#margin-content" id="toc-margin-content" class="nav-link" data-scroll-target="#margin-content">Margin content</a></li>
+  <li><a href="#embedded-files" id="toc-embedded-files" class="nav-link" data-scroll-target="#embedded-files">Embedded files</a>
+  <ul class="collapse">
+  <li><a href="#audio" id="toc-audio" class="nav-link" data-scroll-target="#audio">Audio</a></li>
+  <li><a href="#pdf" id="toc-pdf" class="nav-link" data-scroll-target="#pdf">PDF</a></li>
+  <li><a href="#webpage" id="toc-webpage" class="nav-link" data-scroll-target="#webpage">Webpage</a></li>
+  </ul></li>
   </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/LKamogawa/lkamogawa_quarto/blob/main/blog/00-theme_page/index.qmd" target="_blank" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></nav>
@@ -413,8 +458,193 @@ Important
 <li><label><input type="checkbox">This is not.</label></li>
 </ul>
 </div>
+</section>
+<section id="tables" class="level2">
+<h2 class="anchored" data-anchor-id="tables">Tables</h2>
+<section id="markdown" class="level3">
+<h3 class="anchored" data-anchor-id="markdown">Markdown</h3>
+<div id="tbl-markdown" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-markdown-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Placeholder caption of a Markdown table.
+</figcaption>
+<div aria-describedby="tbl-markdown-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Left</th>
+<th style="text-align: center;">Center</th>
+<th style="text-align: right;">Right</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">One</td>
+<td style="text-align: center;">Two</td>
+<td style="text-align: right;">3.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Four</td>
+<td style="text-align: center;">Five</td>
+<td style="text-align: right;">60.5</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><a href="#tbl-markdown" class="quarto-xref">Table&nbsp;1</a> is a cross-reference to a table.</p>
+</section>
+<section id="from-r-code" class="level3">
+<h3 class="anchored" data-anchor-id="from-r-code">From R code</h3>
+<div class="cell">
+<div id="tbl-penguins" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-penguins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Placeholder caption of a table made with R.
+</figcaption>
+<div aria-describedby="tbl-penguins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Species</th>
+<th style="text-align: right;">Bill length (mm)</th>
+<th style="text-align: right;">Bill depth (mm)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Adelie</td>
+<td style="text-align: right;">38.8</td>
+<td style="text-align: right;">18.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Chinstrap</td>
+<td style="text-align: right;">48.8</td>
+<td style="text-align: right;">18.4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Gentoo</td>
+<td style="text-align: right;">47.5</td>
+<td style="text-align: right;">15.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+</section>
+<section id="executed-code" class="level2">
+<h2 class="anchored" data-anchor-id="executed-code">Executed code</h2>
+<p>The code of this chunk is folded.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(penguins, <span class="fu">aes</span>(bill_len, bill_dep, <span class="at">colour =</span> species)) <span class="sc">+</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Bill length (mm)"</span>, <span class="at">y =</span> <span class="st">"Bill depth (mm)"</span>, <span class="at">colour =</span> <span class="st">"Species"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-penguins" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Scatter chart of bill length against bill depth for three penguin species. Each species forms its own cluster, and within each one longer bills are also deeper.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-penguins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="index_files/figure-html/fig-penguins-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;1: Placeholder caption of a figure made with R."><img src="index_files/figure-html/fig-penguins-1.png" class="img-fluid figure-img" alt="Scatter chart of bill length against bill depth for three penguin species. Each species forms its own cluster, and within each one longer bills are also deeper." width="672"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-penguins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Placeholder caption of a figure made with R.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><a href="#fig-penguins" class="quarto-xref">Figure&nbsp;1</a> is a cross-reference to a figure. This chunk shows text output:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(penguins<span class="sc">$</span>bill_len)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max.     NAs 
+  32.10   39.23   44.45   43.92   48.50   59.60       2 </code></pre>
+</div>
+</div>
+</section>
+<section id="equations" class="level2">
+<h2 class="anchored" data-anchor-id="equations">Equations</h2>
+<p>Inline: <span class="math inline">\(e^{i\pi} + 1 = 0\)</span>. On its own line:</p>
+<p><span id="eq-mean"><span class="math display">\[
+\bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i
+\tag{1}\]</span></span></p>
+<p><a href="#eq-mean" class="quarto-xref">Equation&nbsp;1</a> is a cross-reference to an equation.</p>
+</section>
+<section id="quotes" class="level2">
+<h2 class="anchored" data-anchor-id="quotes">Quotes</h2>
+<blockquote class="blockquote">
+<p>Placeholder of a simple block quote. It has a second sentence, to be longer than one line on most screens.</p>
+</blockquote>
+<div id="quo-example" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-quo figure">
+<div aria-describedby="quo-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<blockquote class="blockquote">
+<p>Placeholder of a quote with a caption.</p>
+</blockquote>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-quo" id="quo-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Quote&nbsp;1: Placeholder caption of a quote.
+</figcaption>
+</figure>
+</div>
+<p><a href="#quo-example" class="quarto-xref">Quote&nbsp;1</a> is a cross-reference to a quote.</p>
+</section>
+<section id="videos" class="level2">
+<h2 class="anchored" data-anchor-id="videos">Videos</h2>
+<div id="vid-example" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-vid figure">
+<div aria-describedby="vid-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/mniKDlDNJnI" title="Placeholder video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-vid" id="vid-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Video&nbsp;1: Placeholder caption of a video.
+</figcaption>
+</figure>
+</div>
+<p><a href="#vid-example" class="quarto-xref">Video&nbsp;1</a> is a cross-reference to a video.</p>
+</section>
+<section id="margin-content" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="margin-content">Margin content</h2>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>Placeholder text in the margin.</p>
+</div></div><div class="page-columns page-full"><p>The text on the side is margin content. </p><div class="no-row-height column-margin column-container"><span class="margin-aside">This is an aside.</span></div></div>
+</section>
+<section id="embedded-files" class="level2">
+<h2 class="anchored" data-anchor-id="embedded-files">Embedded files</h2>
+<p>These examples use the <code>embedio</code> extension.</p>
+<section id="audio" class="level3">
+<h3 class="anchored" data-anchor-id="audio">Audio</h3>
+<figure class="figure"><p><a href="audio.mp3"> Download audio file</a></p><br><audio controls="" src="audio.mp3">Your browser does not support the audio tag.</audio><figcaption>Placeholder caption of a sound.</figcaption></figure>
+</section>
+<section id="pdf" class="level3">
+<h3 class="anchored" data-anchor-id="pdf">PDF</h3>
+  <p><a href="../../resources/cv/leonardo-kamogawa-cv-data-scientist.pdf" target="_blank">Download PDF File</a></p>
+   <object data="../../resources/cv/leonardo-kamogawa-cv-data-scientist.pdf" type="application/pdf" width="100%" height="400px">
+    <p>Unable to display PDF file. <a href="../../resources/cv/leonardo-kamogawa-cv-data-scientist.pdf">Download</a> instead.</p>
+  </object>
+  
+</section>
+<section id="webpage" class="level3">
+<h3 class="anchored" data-anchor-id="webpage">Webpage</h3>
+    <p><a href="embed.html" target="_blank">View webpage in full screen</a></p>
+       <div>
+      <iframe src="embed.html" height="200px" width="100%"></iframe>
+    </div>
+  
 
 
+</section>
 </section>
 </section>
 
@@ -974,12 +1204,12 @@ Important
 <p>Website made with <a href="https://quarto.org"><img src="https://quarto.org/quarto.png" style="height:1em" alt="Quarto"></a> v.1.11.10</p>
 </div>   
     <div class="nav-footer-center">
-<p><a href="../../index.html">lkamogawa.com</a> © 2026 by <a href="../../about/about.html">Leonardo Kamogawa</a> is licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> <img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;"> <img src="https://mirrors.creativecommons.org/presskit/icons/by.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;"> <img src="https://mirrors.creativecommons.org/presskit/icons/sa.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;"></p>
+<p><a href="../../index.html">lkamogawa.com</a> © 2026 by <a href="../../about/index.html">Leonardo Kamogawa</a> is licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> <img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;"> <img src="https://mirrors.creativecommons.org/presskit/icons/by.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;"> <img src="https://mirrors.creativecommons.org/presskit/icons/sa.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;"></p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/LKamogawa/lkamogawa_quarto/blob/main/blog/00-theme_page/index.qmd" target="_blank" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">
     <li class="nav-item">
-    <a class="nav-link" href="../../license/license.html">
+    <a class="nav-link" href="../../license/index.html">
 <p>License</p>
 </a>
   </li>  

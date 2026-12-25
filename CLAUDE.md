@@ -23,15 +23,15 @@ Leonardo Kamogawa's personal website and professional blog, https://lkamogawa.co
 | What | File |
 | --- | --- |
 | Site settings, navbar, footer, default page options | `_quarto.yml` |
-| Reusable values, used with `{{< var name >}}` | `_variables.yml` |
+| Reusable values, used with `{{< var name >}}` in page text (doesn't work in YAML links) | `_variables.yml` |
 | Theme: colours, fonts, code, titles, links | `resources/styles/styles.scss` |
 | `@font-face` rules, loaded on every page | `resources/styles/fonts.css` |
 | Home page only: background, card, buttons | `resources/styles/homepage.css` |
 | Defaults for every post | `blog/_metadata.yml` |
-| Page to test styles | `blog/00-theme_page/index.qmd` |
+| Page to test styles, with the files it embeds | `blog/00-theme_page/` |
 | Logo and favicon | `resources/img/kamogawa_hanko.svg` |
 | Business card on the home page; social preview | `resources/img/business-card.png` (2080 px wide); `resources/img/social-preview.png` (1200 px wide). When the card changes, export both again. The 4096 px original is in the Git history (`git show 15d292d:resources/img/opengraph.png`) |
-| Extension, currently unused | `_extensions/coatless-quarto/embedio/` |
+| `embedio` extension: embeds audio, PDF and webpages (slides too, but Leonardo won't use them) | `_extensions/coatless-quarto/embedio/`, examples in the theme page |
 | Known problems, to be reviewed | `_todo.md` |
 | Claude Code plugin with Posit's Quarto skills | `.claude/settings.json` |
 
@@ -40,7 +40,7 @@ Leonardo Kamogawa's personal website and professional blog, https://lkamogawa.co
 - Built on Quarto's `cosmo`, light mode only. Variables go in the `scss:defaults` part of `styles.scss`, rules in `scss:rules`.
 - Colours: cream paper `rgb(255, 252, 240)` for page, navbar and footer; near-black text `rgb(16, 15, 15)`; hanko red `rgb(230, 0, 51)` for page titles and links; teal `rgb(15, 118, 110)` and cyan `rgb(6, 182, 212)` for code and the home background. The palette is based on Flexoki.
 - Fonts are self-hosted: Cooper Hewitt (sans-serif) for headings and interface, Charter (serif) for the main content, mononoki for code. Cooper Hewitt has weights 100, normal and bold only (bold is the Semibold file); `h6` uses 100.
-- `license/license.qmd` credits the fonts, palette, logo and patterns. If one changes, tell Leonardo that the page needs an update.
+- `license/index.qmd` credits the fonts, palette, logo and patterns. If one changes, tell Leonardo that the page needs an update.
 
 ### Pages
 
@@ -48,6 +48,8 @@ Leonardo Kamogawa's personal website and professional blog, https://lkamogawa.co
 - **About**: `trestles` template with photo, links and both CVs. Its content is in the `#hero-heading` div.
 - **Blog**: a listing of `blog/*/*.qmd` with filter, sorting and categories, and two RSS feeds: all posts (`index.xml`) and category `R` (`index-r.xml`). The navbar links to both, so renaming that category breaks a feed.
 - **404**: `404.qmd`, with a cat.
+- The cat, the Quarto logo and the licence icons load from their original URLs. That's Leonardo's choice: don't replace them with local copies.
+- About and License moved from `about/about` and `license/license`. The `aliases` in their frontmatter redirect the old addresses; keep them.
 
 ### Posts
 
@@ -62,7 +64,7 @@ Leonardo Kamogawa's personal website and professional blog, https://lkamogawa.co
 - Prefer, in this order: Quarto options, SCSS variables, rules in `styles.scss`. Use `homepage.css` only for the home page.
 - Quarto publishes `.md` files as pages. `README.md`, `CLAUDE.md` and names starting with `_` or `.` are skipped, so start the name of any other notes file with `_`.
 - `$code-annotation-higlight-bg` and `$code-annotation-higlight-color` look misspelled, but are actuals Quarto's own names.
-- `blog/` has `freeze: true`: a full render doesn't run the code in posts again. After changing a post's code, render that file. Commit `_freeze/` when it appears.
+- `blog/` has `freeze: true`: for posts with executed code, a full render reuses the results stored in `_freeze/`, **including the old text**. After any change to such a post, text or code, first render it alone (`quarto render blog/<name>/index.qmd`), then do the full render. Commit `_freeze/` too.
 - The Quarto skills come from the `quarto@posit-dev-skills` plugin. If they're missing on a new device, run `claude plugin marketplace add posit-dev/skills --scope project` and `claude plugin install quarto@posit-dev-skills --scope project`. This file wins over the skills, for example on who writes alt text.
 
 ## Checking a change

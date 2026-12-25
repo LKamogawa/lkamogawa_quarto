@@ -18,16 +18,20 @@ The `_` at the start of this file's name keeps Quarto from publishing it as a pa
 ## Smaller cleanup
 
 - [ ] **Two addresses for the same site.** `lkamogawa.com` and `www.lkamogawa.com` both answer, without a redirect or a canonical link. Redirect `www` to the main address in Cloudflare. The business card shows the `www` one, so it must keep working.
-- [ ] **`/about/` gives a 404.** The page is at `/about/about`, while the blog is at `/blog/`. Renaming the files to `about/index.qmd` and `license/index.qmd` would match, with `aliases` for the old addresses.
+- [x] **`/about/` gives a 404.** The page is at `/about/about`, while the blog is at `/blog/`. Renaming the files to `about/index.qmd` and `license/index.qmd` would match, with `aliases` for the old addresses.
 - [x] **Repeated colours.** The palette is typed by hand in `styles.scss` and again in `homepage.css`. CSS custom properties defined once in `styles.scss` could serve both. `_brand.yml` is an alternative, but only worth it if the same look is wanted in slides, PDFs or Shiny apps.
 - [x] **Link hover colour.** `a:hover` uses `!important` with the normal red, which overrides the darker `$link-hover-color`. Keep one of them.
 - [x] **No fallback fonts.** Add `sans-serif`, `serif` and `monospace` to the font variables in `styles.scss`.
-- [ ] **Unused extension.** `embedio` isn't used in any page. Remove it, unless it's meant for future posts.
-- [ ] **Repeated contact details.** Email, LinkedIn and GitHub are in `_variables.yml` and typed again in `_quarto.yml` and `about/about.qmd`. Check first whether `{{< var >}}` works in those YAML fields.
-- [ ] **Images from other sites.** The 404 cat (http.cat), the Quarto logo in the footer (quarto.org) and the licence icons (creativecommons.org) load from outside. Consider local copies.
+- [x] **Unused extension.** Kept: `embedio` is meant for future posts. The theme page now tests it.
+- [x] **Repeated contact details.** Tested: `{{< var >}}` doesn't work in the links of `_quarto.yml` or of the About template (it's printed as plain text), so they stay repeated.
+- [x] **Images from other sites.** Decided: the 404 cat, the Quarto logo and the licence icons keep loading from their original URLs.
 - [ ] **Theme page: online or not?** It's live at `/blog/00-theme_page/`, because drafts are `unlinked`. Its text links to `/custom`, which gives a 404. `draft-mode: gone` in `blog/_metadata.yml` would publish drafts as empty pages instead. Leonardo decides, and fixes the link.
-- [ ] **Theme page: missing cases.** It doesn't test tables, equations, block quotes, margin content, executed R code, or the custom Video and Quote cross-references. Add them before the first real post.
-- [ ] **CV file details.** Both PDFs carry the title "Leonardo kamogawa" and the author "Leonardo Kamogawa (Japa)", which PDF readers can show. Leonardo decides whether to change them in Canva.
+- [x] **Theme page: missing cases.** It doesn't test tables, equations, block quotes, margin content, executed R code, or the custom Video and Quote cross-references. Add them before the first real post.
+- [ ] **(Leonardo only) CV file details.** Both PDFs carry the title "Leonardo kamogawa" and the author "Leonardo Kamogawa (Japa)", which PDF readers can show. Leonardo decides whether to change them in Canva.
+- [ ] **(Leonardo only) CVs and About disagree.** The English CV gives Argus Solutions as the current job and 2016–2020 for the degree. About says Appsilon, and graduated in 2016. Leonardo checks both CVs. They also show a phone number: decide whether it should be public.
+- [ ] **Text edits can be missed in posts with R code.** `freeze: true` in `blog/_metadata.yml` makes a full render reuse the old text until the post is rendered alone. `freeze: auto` renders a post again whenever its file changes.
+- [ ] **Plots have a white background.** It stands out on the cream page. Set a transparent or cream background for R plots.
+- [ ] **Quotes with a caption are centred**, unlike simple quotes. Align them to the left.
 
 ## Checked, no problem found
 

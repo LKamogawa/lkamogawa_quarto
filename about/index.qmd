@@ -1,6 +1,8 @@
 ---
 title: "About"
 description: "About the blog and more."
+aliases:
+  - about.html
 toc: false
 repo-actions: false
 comments: false
