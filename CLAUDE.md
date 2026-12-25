@@ -1,0 +1,72 @@
+# lkamogawa.com
+
+Leonardo Kamogawa's personal website and professional blog, https://lkamogawa.com. A [Quarto](https://quarto.org) website.
+
+## Who does what
+
+- **Leonardo writes every text visible to users**: pages, posts, titles, descriptions, menu labels, alt text. Don't write, rewrite or proofread them unless asked. If you notice a problem (broken link, wrong frontmatter), report it.
+- **Claude Code works on the design and the backend**: configuration, layout, styles, fonts, extensions, publishing.
+- `.qmd` files mix both: their YAML options and layout divs are site work, their prose and text fields are Leonardo's. If a change needs new text, ask for it.
+
+## Branches and publishing
+
+- `dev`: development. `preview-main`: test deployment. `main`: the live site. 
+- Order: `git push origin dev:preview-main`, check the deployment, then `git push origin origin/preview-main:main`. A pull request or a merge is fine too, but bring its merge commit back into `dev`. Don't commit directly to `preview-main` or `main`.
+- The site is hosted on Cloudflare Pages, which serves the committed `_site/` folder. **A source change isn't published until the site is rendered and `_site/` is committed.** Never add `_site/` to `.gitignore`, and never edit it by hand.
+- Commit, push or publish only when asked.
+- Commit messages so far: `feat:`, `build:`, `refactor:`, `update:`.
+
+## Customisation
+
+### Where things are
+
+| What | File |
+| --- | --- |
+| Site settings, navbar, footer, default page options | `_quarto.yml` |
+| Reusable values, used with `{{< var name >}}` | `_variables.yml` |
+| Theme: colours, fonts, code, titles, links | `resources/styles/styles.scss` |
+| `@font-face` rules, loaded on every page | `resources/styles/fonts.css` |
+| Home page only: background, card, buttons | `resources/styles/homepage.css` |
+| Defaults for every post | `blog/_metadata.yml` |
+| Page to test styles | `blog/00-theme_page/index.qmd` |
+| Logo and favicon; business card and social preview | `resources/img/kamogawa_hanko.svg`; `resources/img/opengraph.png` |
+| Extension, currently unused | `_extensions/coatless-quarto/embedio/` |
+| Known problems, to be reviewed | `_todo.md` |
+| Claude Code plugin with Posit's Quarto skills | `.claude/settings.json` |
+
+### Theme
+
+- Built on Quarto's `cosmo`, light mode only. Variables go in the `scss:defaults` part of `styles.scss`, rules in `scss:rules`.
+- Colours: cream paper `rgb(255, 252, 240)` for page, navbar and footer; near-black text `rgb(16, 15, 15)`; hanko red `rgb(230, 0, 51)` for page titles and links; teal `rgb(15, 118, 110)` and cyan `rgb(6, 182, 212)` for code and the home background. The palette is based on Flexoki.
+- Fonts are self-hosted: Cooper Hewitt (sans-serif) for headings and interface, Charter (serif) for the main content, mononoki for code. Cooper Hewitt has weights 100, normal and bold only (bold is the Semibold file); `h6` uses 100.
+- `license/license.qmd` credits the fonts, palette, logo and patterns. If one changes, tell Leonardo that the page needs an update.
+
+### Pages
+
+- **Home**: no navbar, full width, a repeating SVG pattern embedded in the CSS, the business card image, and a two-item grid listing (About, Blog) styled as pill buttons.
+- **About**: `trestles` template with photo, links and both CVs. Its content is in the `#hero-heading` div.
+- **Blog**: a listing of `blog/*/*.qmd` with filter, sorting and categories, and two RSS feeds: all posts (`index.xml`) and category `R` (`index-r.xml`). The navbar links to both, so renaming that category breaks a feed.
+- **404**: `404.qmd`, with a cat.
+
+### Posts
+
+- One folder per post: `blog/<name>/index.qmd`.
+- Posts are drafts by default (`draft: true` in `blog/_metadata.yml`). To publish one, set `draft: false` in its own frontmatter. Drafts are `unlinked`: left out of the listing, but rendered and reachable by URL.
+- Defaults from `_quarto.yml`: table of contents on the left, folded code, `echo: false` and `warning: false`, code annotations on select, references in the margin, lightbox for images.
+- Custom cross-references: `vid` (Video) and `quo` (Quote).
+- Giscus comments are on by default. Pages that aren't posts turn off `comments` and `repo-actions`.
+
+## Read this before changing something
+
+- Prefer, in this order: Quarto options, SCSS variables, rules in `styles.scss`. Use `homepage.css` only for the home page.
+- Quarto publishes `.md` files as pages. `README.md`, `CLAUDE.md` and names starting with `_` or `.` are skipped, so start the name of any other notes file with `_`.
+- `$code-annotation-higlight-bg` and `$code-annotation-higlight-color` look misspelled, but are actuals Quarto's own names.
+- `blog/` has `freeze: true`: a full render doesn't run the code in posts again. After changing a post's code, render that file. Commit `_freeze/` when it appears.
+- The Quarto skills come from the `quarto@posit-dev-skills` plugin. If they're missing on a new device, run `claude plugin marketplace add posit-dev/skills --scope project` and `claude plugin install quarto@posit-dev-skills --scope project`. This file wins over the skills, for example on who writes alt text.
+
+## Checking a change
+
+- Leonardo previews with `quarto preview` (port 4815). Say what to look at, on desktop and phone. Use the theme page for styles.
+- Run a full `quarto render` (no file name) after every fixed issue, and always before committing `_site/`. Outside of that, ask first: it rewrites `_site/`, which is what gets published.
+- `quarto preview` also writes to `_site/`, shows drafts as if they were published, and leaves old entries in the search index. Never commit `_site/` straight after a preview: stop it and do a full render first.
+- A render that passes doesn't prove a change shows up: look for it in the generated HTML or CSS.

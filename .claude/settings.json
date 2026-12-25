@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "posit-dev-skills": {
+      "source": {
+        "source": "github",
+        "repo": "posit-dev/skills"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "quarto@posit-dev-skills": true
+  }
+}
