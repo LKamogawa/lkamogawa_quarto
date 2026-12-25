@@ -1,15 +1,18 @@
 ---
-title: ""
+title: "About"
+description: "About the blog and more."
 toc: false
 repo-actions: false
 comments: false
 format:
   html:
     lightbox: false
+    body-classes: hide-title
 about:
   id: hero-heading
   template: trestles
   image: ../resources/img/about-profile.jpg
+  image-alt: "Leonardo Kamogawa facing the camera, with dark hair, glasses, a moustache and a goatee, wearing a dark blue button-up shirt."
   image-width: 320px
   links:
     - icon: linkedin
@@ -39,8 +42,6 @@ Due to my job, I am always reading and learning about software engineering, comp
 That's it about me and this website. Thanks for coming! And [keep on keeping on](https://www.youtube.com/watch?v=mniKDlDNJnI).
 
 :::
-
-#
 
 ## Digital Garden
 

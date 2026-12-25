@@ -91,3 +91,22 @@ a:hover {
 .tippy-box {
   background-color: $popover-bg !important;
 }
+
+// Pages with `body-classes: hide-title`: the title block (title and
+// description) is hidden on screen but still read by screen readers. The
+// block itself stays, because its margin is part of the layout
+.hide-title #title-block-header > * {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// Space between the About block and the section below it
+div.quarto-about-trestles {
+  margin-bottom: 2rem;
+}

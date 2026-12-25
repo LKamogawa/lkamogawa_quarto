@@ -1,5 +1,5 @@
 ---
-title: ""
+title: "Home"
 navbar: false
 repo-actions: false
 comments: false
@@ -18,6 +18,7 @@ listing:
 format:
   html:
     page-layout: full
+    body-classes: hide-title
     css: resources/styles/homepage.css
     lightbox: false
 ---
@@ -26,7 +27,7 @@ format:
 
 ::: {.g-col-12}
 
-![](/resources/img/opengraph.png "My digital business card"){.business-card width=80% fig-align="center"}
+![](/resources/img/opengraph.png "My digital business card"){.business-card width=80% fig-align="center" fig-alt="Business card of Leonardo Kamogawa, with a round red Japanese seal of the family name. It reads: Mathematician, Software Engineering, Lifelong Learner. Sharing knowledge with frolicsome minds. Web: www.lkamogawa.com."}
 
 ::: {#home-list}
 :::

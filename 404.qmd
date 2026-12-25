@@ -9,4 +9,4 @@ Oh, the page you are trying to access do not exist. Or do not exist anymore.
 [Click here](index.qmd) to go back to the Home Page.
 
 
-![](https://http.cat/404.jpg)
+![](https://http.cat/404.jpg){fig-alt="A cat hiding under sheets of paper, with only its back and tail showing. The caption reads: 404, Not Found."}

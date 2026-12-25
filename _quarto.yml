@@ -28,6 +28,7 @@ website:
       - text: Blog
         href: blog/index.qmd
       - icon: rss-fill
+        aria-label: RSS feeds
         menu:
           - text: RSS - All blog posts
             href: /blog/index.xml
