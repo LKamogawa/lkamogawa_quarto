@@ -19,9 +19,9 @@ The `_` at the start of this file's name keeps Quarto from publishing it as a pa
 
 - [ ] **Two addresses for the same site.** `lkamogawa.com` and `www.lkamogawa.com` both answer, without a redirect or a canonical link. Redirect `www` to the main address in Cloudflare. The business card shows the `www` one, so it must keep working.
 - [ ] **`/about/` gives a 404.** The page is at `/about/about`, while the blog is at `/blog/`. Renaming the files to `about/index.qmd` and `license/index.qmd` would match, with `aliases` for the old addresses.
-- [ ] **Repeated colours.** The palette is typed by hand in `styles.scss` and again in `homepage.css`. CSS custom properties defined once in `styles.scss` could serve both. `_brand.yml` is an alternative, but only worth it if the same look is wanted in slides, PDFs or Shiny apps.
-- [ ] **Link hover colour.** `a:hover` uses `!important` with the normal red, which overrides the darker `$link-hover-color`. Keep one of them.
-- [ ] **No fallback fonts.** Add `sans-serif`, `serif` and `monospace` to the font variables in `styles.scss`.
+- [x] **Repeated colours.** The palette is typed by hand in `styles.scss` and again in `homepage.css`. CSS custom properties defined once in `styles.scss` could serve both. `_brand.yml` is an alternative, but only worth it if the same look is wanted in slides, PDFs or Shiny apps.
+- [x] **Link hover colour.** `a:hover` uses `!important` with the normal red, which overrides the darker `$link-hover-color`. Keep one of them.
+- [x] **No fallback fonts.** Add `sans-serif`, `serif` and `monospace` to the font variables in `styles.scss`.
 - [ ] **Unused extension.** `embedio` isn't used in any page. Remove it, unless it's meant for future posts.
 - [ ] **Repeated contact details.** Email, LinkedIn and GitHub are in `_variables.yml` and typed again in `_quarto.yml` and `about/about.qmd`. Check first whether `{{< var >}}` works in those YAML fields.
 - [ ] **Images from other sites.** The 404 cat (http.cat), the Quarto logo in the footer (quarto.org) and the licence icons (creativecommons.org) load from outside. Consider local copies.

@@ -16,7 +16,7 @@ This page is meant to be accessed only when you are rendering this [Quarto](http
 
 ## Images
 
-![PNG](../../resources/img/opengraph.png)
+![PNG](../../resources/img/business-card.png)
 
 ![](../../resources/img/kamogawa_hanko.svg)
 

@@ -8,9 +8,9 @@ $paper: rgb(255, 252, 240);
 $text: rgb(16, 15, 15);
 
 // Fonts
-$font-family-sans-serif: "CooperHewitt" !default;
-$font-family-serif: "Charter" !default;
-$font-family-monospace: "mononoki" !default;
+$font-family-sans-serif: "CooperHewitt", sans-serif !default;
+$font-family-serif: "Charter", serif !default;
+$font-family-monospace: "mononoki", monospace !default;
 $font-size-base: 1.1rem !default;
 
 // Page colors
@@ -40,6 +40,12 @@ $btn-code-copy-color-active: $red;
 
 /*-- scss:rules --*/
 
+// The palette as CSS variables, for homepage.css
+:root {
+  --site-red: #{$red};
+  --site-paper: #{$paper};
+}
+
 // (Sub)Titles and (sub)sections
 h1.title {
   font-family: $font-family-sans-serif;
@@ -65,14 +71,8 @@ p.subtitle.lead {
   font-family: $font-family-serif;
 }
 
-a.nav-link:hover,
-a.navbar-brand:hover {
-  color: rgb(230, 0, 51);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
-}
-
 a:hover {
-  color: rgb(230, 0, 51) !important;
+  color: $link-hover-color !important;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 

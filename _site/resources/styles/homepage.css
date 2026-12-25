@@ -19,15 +19,21 @@
   padding: 3px;
 }
 
+/* The dark red link hover is unreadable on this dark label */
+.bg-link a:hover {
+  color: white !important;
+  text-decoration: underline !important;
+}
+
 .quarto-grid-item {
   color: black;
   border-radius: 23em;
-  background-color: rgb(255, 252, 240);
+  background-color: var(--site-paper);
   box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
 }
 
 .quarto-grid-item:hover {
-  color: rgba(230, 0, 51);
+  color: var(--site-red);
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
   border-radius: 23em;
   background-color: rgb(230, 228, 217);
@@ -35,14 +41,15 @@
 }
 
 .card-title {
-  font-family: CooperHewitt;
+  font-family: var(--bs-font-sans-serif);
   font-weight: bold;
   text-align: center;
   font-size: 1.23em;
 }
 
 /* 
-#ffffff  temp
+An SVG inside url() can't use CSS variables: if $outer or $inner change in
+styles.scss, change them here too
 #0f766e  outer rgb(15, 118, 110)
 #06b6d4  inner rgb(6, 182, 212)
 */

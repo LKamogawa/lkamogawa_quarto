@@ -30,7 +30,7 @@ Leonardo Kamogawa's personal website and professional blog, https://lkamogawa.co
 | Defaults for every post | `blog/_metadata.yml` |
 | Page to test styles | `blog/00-theme_page/index.qmd` |
 | Logo and favicon | `resources/img/kamogawa_hanko.svg` |
-| Business card: original, home page version, social preview version | `resources/img/opengraph.png`, `business-card.png` (2080 px wide), `social-preview.png` (1200 px wide). Make the last two again from the original if it changes |
+| Business card on the home page; social preview | `resources/img/business-card.png` (2080 px wide); `resources/img/social-preview.png` (1200 px wide). When the card changes, export both again. The 4096 px original is in the Git history (`git show 15d292d:resources/img/opengraph.png`) |
 | Extension, currently unused | `_extensions/coatless-quarto/embedio/` |
 | Known problems, to be reviewed | `_todo.md` |
 | Claude Code plugin with Posit's Quarto skills | `.claude/settings.json` |

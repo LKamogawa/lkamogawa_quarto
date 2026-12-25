@@ -33,7 +33,7 @@
 
 /* other quarto variables */
 :root {
-  --quarto-font-monospace: "mononoki";
+  --quarto-font-monospace: "mononoki", monospace;
 }
 
 /* syntax highlight based on Pandoc's rules */
@@ -233,4 +233,4 @@ code span.wa {
   content: "</";
 }
 
-/*# sourceMappingURL=894760baf007eb80bc30bf91423eb98a.css.map */
+/*# sourceMappingURL=d8dd6ec322a32a13319b3b11d36d564c.css.map */
