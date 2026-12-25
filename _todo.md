@@ -13,7 +13,7 @@ The `_` at the start of this file's name keeps Quarto from publishing it as a pa
 - [x] **Main headings are missing.** Home has no `h1`. About has an empty one, from the lone `#` in `about/about.qmd` that is used as a spacer. Replace the spacer with CSS, and give each page one real `h1` (it can be visually hidden). Leonardo writes the texts.
 - [x] **Images without alt text.** The home business card, which holds all the text of that page, the About photo and the 404 cat. Leonardo writes the texts.
 - [x] **The RSS menu has no name for screen readers.** It's only an icon, and the `aria-label`s in `_quarto.yml` are on its two items, where Quarto ignores them. Put one on the menu itself. Leonardo writes the text.
-- [ ] **The home image is heavy.** `opengraph.png` is 4096×2476 (448 KB), and is both the business card and the social preview. Make a smaller version for each use.
+- [x] **The home image is heavy.** `opengraph.png` is 4096×2476 (448 KB), and is both the business card and the social preview. Make a smaller version for each use.
 
 ## Smaller cleanup
 

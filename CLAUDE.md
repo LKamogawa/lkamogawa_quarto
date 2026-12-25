@@ -29,7 +29,8 @@ Leonardo Kamogawa's personal website and professional blog, https://lkamogawa.co
 | Home page only: background, card, buttons | `resources/styles/homepage.css` |
 | Defaults for every post | `blog/_metadata.yml` |
 | Page to test styles | `blog/00-theme_page/index.qmd` |
-| Logo and favicon; business card and social preview | `resources/img/kamogawa_hanko.svg`; `resources/img/opengraph.png` |
+| Logo and favicon | `resources/img/kamogawa_hanko.svg` |
+| Business card: original, home page version, social preview version | `resources/img/opengraph.png`, `business-card.png` (2080 px wide), `social-preview.png` (1200 px wide). Make the last two again from the original if it changes |
 | Extension, currently unused | `_extensions/coatless-quarto/embedio/` |
 | Known problems, to be reviewed | `_todo.md` |
 | Claude Code plugin with Posit's Quarto skills | `.claude/settings.json` |

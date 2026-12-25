@@ -8,7 +8,7 @@ website:
   title: Leonardo Kamogawa's website
   description: Sharing knowledge with frolicsome minds
   site-url: https://lkamogawa.com
-  image: resources/img/opengraph.png
+  image: resources/img/social-preview.png
   favicon: resources/img/kamogawa_hanko.svg
 
   repo-url: https://github.com/LKamogawa/lkamogawa_quarto
