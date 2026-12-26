@@ -38,4 +38,4 @@ format:
 
 :::
 
-[Background pattern made by [Joost van der Schee](https://www.usecue.com/blog/a-changed-pattern/){style="color:white;text-decoration:none;"}]{.bg-link}
+[Background pattern made by [Joost van der Schee](https://www.usecue.com/blog/a-changed-pattern/)]{.bg-link}
