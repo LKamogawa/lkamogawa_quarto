@@ -140,6 +140,12 @@ a:hover {
   white-space: nowrap;
 }
 
+// Pages with `body-classes: hide-description`: the description is only for
+// search engines and link previews
+.hide-description #title-block-header .description {
+  display: none;
+}
+
 // Space between the About block and the section below it
 div.quarto-about-trestles {
   margin-bottom: 2rem;

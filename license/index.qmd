@@ -1,10 +1,12 @@
 ---
 title: Licenses
+description: "Licenses of resources used to build this website."
 aliases:
   - license.html
 repo-actions: false
 toc: false
 page-layout: full
+body-classes: hide-description
 comments: false
 ---
 

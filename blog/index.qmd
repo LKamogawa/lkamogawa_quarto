@@ -1,8 +1,10 @@
 ---
 title: "Blog posts"
+description: "Posts about data, programming, technology and job related subjects."
 author: ""
 repo-actions: false
 page-layout: full
+body-classes: hide-description
 comments: false
 listing:
   id: blog-posts-listing

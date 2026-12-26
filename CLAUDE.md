@@ -1,83 +1,70 @@
 # lkamogawa.com
 
-Leonardo Kamogawa's personal website and professional blog, https://lkamogawa.com. A [Quarto](https://quarto.org) website.
+Leonardo Kamogawa's personal website and blog, https://lkamogawa.com, made with [Quarto](https://quarto.org). `README.md` has Leonardo's steps for setup, work, publishing and maintenance: update it when one changes.
 
 ## Who does what
 
-- **Leonardo writes every text visible to users**: pages, posts, titles, descriptions, menu labels, alt text. Don't write, rewrite or proofread them unless asked. If you notice a problem (broken link, wrong frontmatter), report it.
-- **Claude Code works on the design and the backend**: configuration, layout, styles, fonts, extensions, publishing.
-- `.qmd` files mix both: their YAML options and layout divs are site work, their prose and text fields are Leonardo's. If a change needs new text, ask for it.
+- **Leonardo writes the texts**: pages, posts, titles, descriptions, menu labels. Don't write, rewrite or proofread them unless asked. Report problems, and ask when a change needs new text.
+- **Claude works on the design and the backend**, and **writes the alt texts**. In `.qmd` files, that means YAML options, layout divs and `fig-alt`.
 
 ## Branches and publishing
 
-- `dev`: development. `preview-main`: test deployment. `main`: the live site. 
-- Order: `git push origin dev:preview-main`, check the deployment, then `git push origin origin/preview-main:main`. A pull request or a merge is fine too, but bring its merge commit back into `dev`. Don't commit directly to `preview-main` or `main`.
-- The site is hosted on Cloudflare Pages, which serves the committed `_site/` folder. **A source change isn't published until the site is rendered and `_site/` is committed.** Never add `_site/` to `.gitignore`, and never edit it by hand.
-- Commit, push or publish only when asked.
-- Commit messages so far: `feat:`, `build:`, `refactor:`, `update:`.
+- `dev` (work) → `preview-main` (test site) → `main` (live site). Commands in `README.md`. If a pull request or a merge is used, bring its merge commit back into `dev`. Don't commit directly to `preview-main` or `main`.
+- Cloudflare Pages serves the committed `_site/`. **A change isn't published until the site is rendered and `_site/` is committed.** Never ignore `_site/` in Git or edit it by hand.
+- There's no automatic check for an outdated `_site/`, by Leonardo's choice. Say so if it looks behind.
+- Commit, push or publish only when asked. Commit prefixes: `feat:`, `fix:`, `style:`, `build:`, `refactor:`, `update:`.
 
-## Customisation
+## Rendering and checking
 
-### Where things are
+- Run a full `quarto render` (no file name) after every fixed issue and before committing `_site/`. Otherwise ask first.
+- `quarto preview` (port 4815) also writes to `_site/`, shows drafts as published and leaves old search entries. Stop it and render before committing.
+- `blog/` has `freeze: auto`: R code runs again only when the post's own file changes. After changing `_brand.yml` colours, `.Rprofile` or a data file, render each post with plots alone, then the whole site. Commit `_freeze/` too.
+- A render that passes doesn't prove a change shows up: look for it in the generated HTML or CSS. Tell Leonardo what to look at, on desktop and phone, in both themes. Use the theme page for styles.
+
+## Where things are
 
 | What | File |
 | --- | --- |
-| Site settings, navbar, footer, default page options | `_quarto.yml` |
-| Reusable values, used with `{{< var name >}}` in page text (doesn't work in YAML links) | `_variables.yml` |
-| Colours and font files, the only place to define them | `_brand.yml` |
-| How the light and dark themes use them: page, code, titles, links | `resources/styles/styles.scss` |
-| Code highlighting in the dark theme (the light one is Quarto's `arrow`) | `resources/styles/flexoki-dark.theme` |
-| Colours of R plots, read from `_brand.yml` | `.Rprofile` |
-| Home page only: background, card, buttons | `resources/styles/homepage.css` |
-| Defaults for every post | `blog/_metadata.yml` |
-| Page to test styles, with the files it embeds | `blog/00-theme_page/` |
+| Settings, navbar, footer, default page options | `_quarto.yml` |
+| Values for `{{< var name >}}`, in page text only (not in YAML links) | `_variables.yml` |
+| Colours and font files, defined only here | `_brand.yml` |
+| How both themes use them | `resources/styles/styles.scss` |
+| Code highlighting, dark theme (light: Quarto's `arrow`) | `resources/styles/flexoki-dark.theme` |
+| Home page only | `resources/styles/homepage.css` |
+| Colours of R plots | `.Rprofile` |
+| Defaults for posts | `blog/_metadata.yml` |
+| Theme page, to test styles | `blog/00-theme_page/` |
 | Logo and favicon | `resources/img/kamogawa_hanko.svg` |
-| Business card on the home page; social preview | `resources/img/business-card.png` (2080 px wide); `resources/img/social-preview.png` (1200 px wide). When the card changes, export both again. The 4096 px original is in the Git history (`git show 15d292d:resources/img/opengraph.png`) |
-| `embedio` extension: embeds audio, PDF and webpages (slides too, but Leonardo won't use them) | `_extensions/coatless-quarto/embedio/`, examples in the theme page |
-| Known problems, to be reviewed | `_todo.md` |
-| Claude Code plugin with Posit's Quarto skills | `.claude/settings.json` |
+| Business card (2080 px wide) and social preview (1200 px) | `resources/img/business-card.png`, `social-preview.png`. Export both when the card changes. 4096 px original: `git show 15d292d:resources/img/opengraph.png` |
+| `embedio`, for audio, PDF and webpages. No slides | `_extensions/coatless-quarto/embedio/` |
 
-### Theme
+## Theme
 
-- Built on Quarto's `cosmo`, with a light and a dark theme. The site follows the visitor's device, and a switch in the navbar (floating on Home) changes it. In `_quarto.yml`, `theme` needs both `light` and `dark` lists, with `brand` last in each, so `styles.scss` can use `$brand-<name>`.
-- Quarto compiles `styles.scss` once per theme. Choose a colour with `if($dark-mode, <dark>, <light>)`; `null` as the light value keeps Quarto's own. Don't name a variable `$dark`: Bootstrap uses it.
-- In `styles.scss`, variables go in the `scss:defaults` part, rules in `scss:rules`. CSS files use `var(--site-<name>)`, which changes with the theme; `var(--brand-<name>)` doesn't.
-- Light colours, based on Flexoki, are Leonardo's design choice: don't change them unless asked. `paper` for page, navbar and footer; `ink` for text; `red` for page titles and links; `teal` and `cyan` for code and the home background; `sand` for the home buttons on hover.
-- Dark colours are the `dark-<name>` ones, all official Flexoki values. The home background is an SVG in `homepage.css`, once per theme, that can't read the colours: change them by hand.
-- Don't set `primary` in `_brand.yml` without checking: Quarto's blue elements, such as note callouts and buttons, depend on it.
-- R plots: `.Rprofile` sets the background, text and grid of ggplot2 (4.0 or later) and the background of base R plots. They're images with the light colours, in both themes. The colours of the data series are ggplot2's own.
-- Fonts are self-hosted: Cooper Hewitt (sans-serif) for headings and interface, Charter (serif) for the main content, mononoki for code. Cooper Hewitt has weights 100, normal and bold only (bold is the Semibold file); `h6` uses 100.
-- `license/index.qmd` credits the fonts, palette, logo and patterns. If one changes, tell Leonardo that the page needs an update.
+- Prefer, in this order: Quarto options, SCSS variables, rules in `styles.scss`.
+- Based on `cosmo`. `theme` in `_quarto.yml` needs a `light` and a `dark` list, with `brand` last in each, so `styles.scss` can use `$brand-<name>`. The site follows the visitor's device and has a switch.
+- `styles.scss` is compiled once per theme. Choose with `if($dark-mode, <dark>, <light>)`; `null` keeps Quarto's own value. Don't name a variable `$dark`: Bootstrap uses it.
+- CSS files use `var(--site-<name>)`, which changes with the theme; `var(--brand-<name>)` doesn't.
+- The light colours are Leonardo's design choice, based on Flexoki: don't change them unless asked. The dark ones (`dark-<name>`) are official Flexoki values. The Home background is an SVG, once per theme, with colours typed by hand.
+- Don't set `primary` in `_brand.yml` without checking: Quarto's blue elements depend on it.
+- R plots are images with the light colours in both themes. `.Rprofile` sets background, text and grid for ggplot2 4.0 or later, and the background of base R plots. Data series keep ggplot2's colours.
+- Fonts: Cooper Hewitt for headings and interface (weights 100, normal and bold only; `h6` uses 100), Charter for text, mononoki for code.
+- `$code-annotation-higlight-bg` and `-color` are Quarto's own spelling.
 
-### Pages
+## Pages
 
-- **Home**: no navbar, full width, a repeating SVG pattern embedded in the CSS, the business card image, and a two-item grid listing (About, Blog) styled as pill buttons.
-- **About**: `trestles` template with photo, links and both CVs. Its content is in the `#hero-heading` div.
-- **Blog**: a listing of `blog/*/*.qmd` with filter, sorting and categories, and two RSS feeds: all posts (`index.xml`) and category `R` (`index-r.xml`). The navbar links to both, so renaming that category breaks a feed.
-- **404**: `404.qmd`, with a cat.
-- The cat, the Quarto logo and the licence icons load from their original URLs. That's Leonardo's choice: don't replace them with local copies.
-- About and License moved from `about/about` and `license/license`. The `aliases` in their frontmatter redirect the old addresses; keep them.
-- Addresses are permanent. Don't rename or move a page, a post folder or a CV without asking, and add the old address to its `aliases` if it moves. `canonical-url: true` in `_quarto.yml` gives each page its official address.
+- **Home**: no navbar, full width, a grid listing styled as two buttons.
+- **About**: `trestles` template, with its content in the `#hero-heading` div.
+- **Blog**: listing of `blog/*/*.qmd`, with RSS feeds for all posts (`index.xml`) and for category `R` (`index-r.xml`). Renaming that category breaks a feed.
+- **License**: credits fonts, palette, logo and patterns. Tell Leonardo if one changes.
+- Home and About hide their title block with `hide-title`; screen readers still get it.
+- Quarto shows `description` under the title. Blog and License hide it with `hide-description`, so only search engines and link previews get it. `description-meta` doesn't reach link previews.
+- The 404 cat, the Quarto logo and the licence icons load from their original URLs, by Leonardo's choice.
+- **Addresses are permanent.** Don't rename or move a page, post folder or CV without asking. If a page moves, add the old address to its `aliases`, and never remove one.
+- Quarto publishes `.md` files, except `README.md`, `CLAUDE.md` and names starting with `_` or `.`: start any other notes file with `_`.
 
-### Posts
+## Posts
 
-- One folder per post: `blog/<name>/index.qmd`.
-- Posts are drafts by default (`draft: true` in `blog/_metadata.yml`). To publish one, set `draft: false` in its own frontmatter. Drafts are `unlinked`: left out of the listing, but rendered and reachable by URL.
-- Defaults from `_quarto.yml`: table of contents on the left, folded code, `echo: false` and `warning: false`, code annotations on select, references in the margin, lightbox for images.
+- One folder each: `blog/<name>/index.qmd`. Drafts by default; `draft: false` publishes. Drafts are `unlinked`, by Leonardo's choice: not listed, but reachable by URL. That includes the theme page.
 - Custom cross-references: `vid` (Video) and `quo` (Quote).
-- Giscus comments are on by default. Pages that aren't posts turn off `comments` and `repo-actions`.
-
-## Read this before changing something
-
-- Prefer, in this order: Quarto options, SCSS variables, rules in `styles.scss`. Use `homepage.css` only for the home page.
-- Quarto publishes `.md` files as pages. `README.md`, `CLAUDE.md` and names starting with `_` or `.` are skipped, so start the name of any other notes file with `_`.
-- `$code-annotation-higlight-bg` and `$code-annotation-higlight-color` look misspelled, but are actuals Quarto's own names.
-- `blog/` has `freeze: auto`: a full render runs a post's R code again only when the post's own file changed, and otherwise reuses the results in `_freeze/`. After changing the colours in `_brand.yml`, `.Rprofile` or a data file, render each post with plots alone (`quarto render blog/<name>/index.qmd`), then do the full render. Commit `_freeze/` too.
-- The Quarto skills come from the `quarto@posit-dev-skills` plugin. If they're missing on a new device, run `claude plugin marketplace add posit-dev/skills --scope project` and `claude plugin install quarto@posit-dev-skills --scope project`. This file wins over the skills, for example on who writes alt text.
-
-## Checking a change
-
-- Leonardo previews with `quarto preview` (port 4815). Say what to look at, on desktop and phone. Use the theme page for styles.
-- Run a full `quarto render` (no file name) after every fixed issue, and always before committing `_site/`. Outside of that, ask first: it rewrites `_site/`, which is what gets published.
-- `quarto preview` also writes to `_site/`, shows drafts as if they were published, and leaves old entries in the search index. Never commit `_site/` straight after a preview: stop it and do a full render first.
-- A render that passes doesn't prove a change shows up: look for it in the generated HTML or CSS.
+- Giscus comments are on by default. Other pages turn off `comments` and `repo-actions`.
+- The Quarto skills come from the `quarto@posit-dev-skills` plugin (install commands in `README.md`). This file wins over them.

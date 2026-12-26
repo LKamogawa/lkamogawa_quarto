@@ -1,5 +1,6 @@
 ---
 title: "Home"
+description: "LKamogawa's website home page. Please, take my digital business card."
 image: resources/img/social-preview.png
 navbar: false
 repo-actions: false

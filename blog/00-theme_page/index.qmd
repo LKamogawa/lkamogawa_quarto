@@ -16,9 +16,9 @@ This page is meant to be accessed only when you are rendering this [Quarto](http
 
 ## Images
 
-![PNG](../../resources/img/business-card.png)
+![PNG](../../resources/img/business-card.png){fig-alt="Business card of Leonardo Kamogawa, with a round red Japanese seal of the family name. It reads: Mathematician, Software Engineering, Lifelong Learner. Sharing knowledge with frolicsome minds. Web: www.lkamogawa.com."}
 
-![](../../resources/img/kamogawa_hanko.svg)
+![](../../resources/img/kamogawa_hanko.svg){fig-alt="Round red Japanese seal of the Kamogawa family name."}
 
 ## Code
 
