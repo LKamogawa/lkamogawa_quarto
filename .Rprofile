@@ -1,7 +1,11 @@
 # R reads this file when it starts in this folder, also when Quarto runs the
-# code of a post. It gives plots the colours of _brand.yml.
+# code of a post. The personal ~/.Rprofile isn't used here, so that every
+# computer gives the same result.
 
-if (file.exists("~/.Rprofile")) source("~/.Rprofile")
+# Use the package versions of renv.lock
+source("renv/activate.R")
+
+# Give plots the colours of _brand.yml
 
 local({
   if (file.exists("_brand.yml") && requireNamespace("yaml", quietly = TRUE)) {

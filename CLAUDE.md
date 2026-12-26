@@ -21,6 +21,12 @@ Leonardo Kamogawa's personal website and blog, https://lkamogawa.com, made with 
 - `blog/` has `freeze: auto`: R code runs again only when the post's own file changes. After changing `_brand.yml` colours, `.Rprofile` or a data file, render each post with plots alone, then the whole site. Commit `_freeze/` too.
 - A render that passes doesn't prove a change shows up: look for it in the generated HTML or CSS. Tell Leonardo what to look at, on desktop and phone, in both themes. Use the theme page for styles.
 
+## Versions
+
+- Quarto is fixed by `quarto-required` in `_quarto.yml`, R and its packages by `renv.lock`. Don't update them unless asked. Steps in `README.md`.
+- `renv` is active in this folder: a package a post needs must be installed with `renv::install()` and saved with `renv::snapshot()`.
+- `.Rprofile` doesn't load the personal `~/.Rprofile`, so every computer gives the same result.
+
 ## Where things are
 
 | What | File |
@@ -31,7 +37,7 @@ Leonardo Kamogawa's personal website and blog, https://lkamogawa.com, made with 
 | How both themes use them | `resources/styles/styles.scss` |
 | Code highlighting, dark theme (light: Quarto's `arrow`) | `resources/styles/flexoki-dark.theme` |
 | Home page only | `resources/styles/homepage.css` |
-| Colours of R plots | `.Rprofile` |
+| Activates `renv`; colours of R plots | `.Rprofile` |
 | Defaults for posts | `blog/_metadata.yml` |
 | Theme page, to test styles | `blog/00-theme_page/` |
 | Logo and favicon | `resources/img/kamogawa_hanko.svg` |

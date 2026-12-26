@@ -9,14 +9,16 @@ Source of my website, https://lkamogawa.com, made with [Quarto](https://quarto.o
 
 ## Set up a new computer
 
-1. Install [Git](https://git-scm.com), [Quarto](https://quarto.org/docs/get-started/) (last used: 1.11.10) and [R](https://cran.r-project.org) (4.5 or later; last used: 4.6.2).
-2. Clone the repository, switch to `dev` and install the R packages:
+1. Install these versions:
+   - [Quarto 1.11.10](https://github.com/quarto-dev/quarto-cli/releases/tag/v1.11.10). Another version stops with an error, because of `quarto-required` in `_quarto.yml`.
+   - R 4.6.2, with [rig](https://github.com/r-lib/rig): `rig add 4.6.2`, then `rig default 4.6.2`.
+2. Clone the repository, switch to `dev` and install the R packages, with the versions in `renv.lock`:
 
    ```bash
    git clone git@github.com:LKamogawa/lkamogawa_quarto.git
    cd lkamogawa_quarto
    git switch dev
-   Rscript -e 'install.packages(c("knitr", "rmarkdown", "ggplot2", "yaml"))'
+   Rscript -e 'renv::restore()'
    ```
 
 3. Run `quarto preview`. The site should open at http://localhost:4815.
@@ -77,6 +79,10 @@ They're in `_brand.yml`, for the light and the dark theme. After changing a colo
 
 ## Maintenance
 
-- **Updating Quarto:** render, check Home and the theme page (`blog/00-theme_page/`), commit, and update the version above.
-- **New R package in a post:** add it to the install command above.
+Update one thing at a time. After each update, render each post with R code on its own, then the whole site, check Home and the theme page (`blog/00-theme_page/`), and commit.
+
+- **Quarto:** install the new version, then change it in `_quarto.yml` (`quarto-required`) and in this file.
+- **New R package in a post:** in R, `renv::install("name")`, use it in the post, then `renv::snapshot()`.
+- **Update the R packages:** `renv::update()`, render, then `renv::snapshot()`. To undo it before the snapshot: `renv::restore()`.
+- **R:** install the new version with `rig`, run `renv::restore()`, then `renv::snapshot()`, and change it in this file.
 - **`www.lkamogawa.com`** redirects to the main address with a Redirect Rule in Cloudflare. It needs the `www` DNS record and custom domain.

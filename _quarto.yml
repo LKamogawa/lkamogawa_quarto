@@ -1,3 +1,5 @@
+quarto-required: "1.11.10" # the only version that renders this site; see README.md
+
 project:
   type: website
   output-dir: _site
