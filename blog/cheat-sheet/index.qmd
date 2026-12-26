@@ -1,10 +1,13 @@
 ---
-title: "Theme page"
+title: "Cheat sheet"
 subtitle: "Testing styles"
 description: Should I use the description field?
 date: 2026-02-02
 categories: [Theme, Quarto, CSS]
 bibliography: references.bib
+aliases:
+  - /blog/00-theme_page/
+date-modified: 2026-12-26
 ---
 
 # About this site
@@ -288,15 +291,138 @@ $$ {#eq-mean}
 
 @eq-mean is a cross-reference to an equation.
 
+## Mathematical statements
+
+::: {#axm-example}
+
+Placeholder of an axiom, with $a^2 + b^2 = c^2$ in the text.
+
+Placeholder name
+:::
+
+@axm-example is a cross-reference to an axiom.
+
+::: {#asm-example}
+
+Placeholder of an assumption, with $a^2 + b^2 = c^2$ in the text.
+
+Placeholder name
+:::
+
+@asm-example is a cross-reference to an assumption.
+
+::: {#def-example}
+## Placeholder name
+
+Placeholder of a definition, with $a^2 + b^2 = c^2$ in the text.
+:::
+
+@def-example is a cross-reference to a definition.
+
+::: {#thm-example}
+## Placeholder name
+
+Placeholder of a theorem, with $a^2 + b^2 = c^2$ in the text.
+:::
+
+@thm-example is a cross-reference to a theorem.
+
+::: {#lem-example}
+## Placeholder name
+
+Placeholder of a lemma, with $a^2 + b^2 = c^2$ in the text.
+:::
+
+@lem-example is a cross-reference to a lemma.
+
+::: {#cor-example}
+## Placeholder name
+
+Placeholder of a corollary, with $a^2 + b^2 = c^2$ in the text.
+:::
+
+@cor-example is a cross-reference to a corollary.
+
+::: {#prp-example}
+## Placeholder name
+
+Placeholder of a proposition, with $a^2 + b^2 = c^2$ in the text.
+:::
+
+@prp-example is a cross-reference to a proposition.
+
+::: {#cnj-example}
+## Placeholder name
+
+Placeholder of a conjecture, with $a^2 + b^2 = c^2$ in the text.
+:::
+
+@cnj-example is a cross-reference to a conjecture.
+
+::: {#exm-example}
+## Placeholder name
+
+Placeholder of an example, with $a^2 + b^2 = c^2$ in the text.
+:::
+
+@exm-example is a cross-reference to an example.
+
+::: {#exr-example}
+## Placeholder name
+
+Placeholder of an exercise, with $a^2 + b^2 = c^2$ in the text.
+:::
+
+@exr-example is a cross-reference to an exercise.
+
+::: {#alg-example}
+## Placeholder name
+
+Placeholder of an algorithm, with $a^2 + b^2 = c^2$ in the text.
+:::
+
+@alg-example is a cross-reference to an algorithm.
+
+::: {#prf-example}
+## Placeholder name
+
+Placeholder of a proof, with $a^2 + b^2 = c^2$ in the text.
+:::
+
+@prf-example is a cross-reference to a proof.
+
+::: {#rem-example}
+## Placeholder name
+
+Placeholder of a remark, with $a^2 + b^2 = c^2$ in the text.
+:::
+
+@rem-example is a cross-reference to a remark.
+
+::: {#sol-example}
+## Placeholder name
+
+Placeholder of a solution, with $a^2 + b^2 = c^2$ in the text.
+:::
+
+@sol-example is a cross-reference to a solution.
+
 ## Quotes
 
 > Placeholder of a simple block quote. It has a second sentence, to be longer than one line on most screens.
 
+::: {#quo-example}
+
 > Placeholder of a quote with its source. [@placeholder2026, p. 10]
+
+Placeholder caption of a quote.
+:::
+
+@quo-example is a cross-reference to a quote.
 
 ## Citations
 
-@wickham2016 is a citation inside a sentence. This one is at the end of a sentence [@gorman2014]. The list of references is at the end of the page.
+@wickham2016 is a cross-reference to a citation, inside a sentence. This one is at the end of a sentence [@gorman2014]. The list of references is at the end of the page.
 
 ## Videos
 
@@ -334,23 +460,23 @@ Placeholder caption of a sound.
 
 ### PDF
 
-::: {#fig-pdf}
+::: {#doc-example}
 
 {{< pdf ../../resources/cv/leonardo-kamogawa-cv-data-scientist.pdf height="400px" >}}
 
-Placeholder caption of a PDF.
+Placeholder caption of a document.
 :::
 
-@fig-pdf is a cross-reference to a PDF.
+@doc-example is a cross-reference to a document.
 
-### Webpage
+### Website
 
-::: {#fig-webpage}
+::: {#web-example}
 
 {{< html https://hyperpyrus.lkamogawa.com/ height="400px" >}}
 
-Placeholder caption of a webpage.
+Placeholder caption of a website.
 :::
 
-@fig-webpage is a cross-reference to a webpage.
+@web-example is a cross-reference to a website.
 

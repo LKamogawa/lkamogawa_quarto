@@ -10,7 +10,7 @@ listing:
   id: blog-posts-listing
   contents: "*/*.qmd"
   exclude: 
-    title: "Theme page"
+    title: "Cheat sheet"
   type: default
   sort: "date desc"
   fields: [image, date, title, subtitle, categories, reading-time]  

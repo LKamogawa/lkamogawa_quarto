@@ -169,11 +169,41 @@ svg .edgeLabel :is(p, .labelBkg, .edgeLabel) {
   background-color: $paper !important;
 }
 
+// Author, dates and reading time of a post on one line, when there's room
+@media (min-width: 768px) {
+  #title-block-header.quarto-title-block.default .quarto-title-meta {
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+  }
+}
+
 // Quotes: in italic, with emphasis inside them upright
 blockquote {
   font-style: italic;
 
   em {
     font-style: normal;
+  }
+}
+
+// Quotes with a caption: aligned to the left, like the simple ones
+figure.quarto-float-quo blockquote {
+  text-align: left;
+}
+
+// Axioms and assumptions: on one line and in bold, like Quarto's theorems
+figure:is(.quarto-float-axm, .quarto-float-asm) {
+  text-align: left;
+
+  figcaption {
+    display: inline;
+    color: inherit;
+    font-size: inherit;
+    font-weight: bold;
+  }
+
+  > div,
+  > div > p:first-child {
+    display: inline;
   }
 }

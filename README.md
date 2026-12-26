@@ -49,11 +49,17 @@ I write the texts. Claude writes the alt texts and works on the design and the s
 
 Create `blog/<name>/index.qmd`. It's a draft until I add `draft: false` at the top. Drafts aren't listed, but anyone with the address can read them.
 
-To cite sources, I put a `references.bib` in the folder of the post, add `bibliography: references.bib` at the top, and write `[@key]` in the text. The theme page has examples of this and of everything else a post can use.
+To cite sources, I put a `references.bib` in the folder of the post, add `bibliography: references.bib` at the top, and write `[@key]` in the text. The cheat sheet (`blog/cheat-sheet/`) has examples of this and of everything else a post can use.
+
+Next to the author, a post shows its dates and its reading time:
+
+- `date` is the publication date. I set it by hand.
+- `date-modified` is written by `quarto render`, in posts changed since the last commit. So I render first and commit after. It starts the day after `date`.
+- For a change that isn't worth a new date: `KEEP_DATES=1 quarto render`, then commit.
 
 ### Charts
 
-I use `echarts4r`. Charts get the colours and fonts of the site by themselves, in both themes. There's an example in the theme page. Add `e_aria(enabled = TRUE)` to describe the chart to screen readers.
+I use `echarts4r`. Charts get the colours and fonts of the site by themselves, in both themes. There's an example in the cheat sheet. Add `e_aria(enabled = TRUE)` to describe the chart to screen readers.
 
 `ggplot2` plots are drawn twice, for the light and the dark theme, and follow the switch too. To change their look, add `theme(...)`. A complete theme, such as `theme_minimal()`, replaces the colours of the site, so the plot stays white in both. Base R plots are always light.
 
@@ -87,9 +93,9 @@ They're in `_brand.yml`, for the light and the dark theme. After changing a colo
 
 ## Maintenance
 
-Update one thing at a time. After each update, render the theme page on its own as a test (`quarto render blog/00-theme_page/index.qmd`), then the whole site. Check it and Home, and commit.
+Update one thing at a time. After each update, render the cheat sheet on its own as a test (`quarto render blog/cheat-sheet/index.qmd`), then the whole site. Check it and Home, and commit.
 
-- **Quarto:** install the new version, then change it in `_quarto.yml` (`quarto-required`) and in this file.
+- **Quarto:** install the new version, then change it in `_quarto.yml` (`quarto-required`) and in this file. Check that the dates and the reading time still show in the cheat sheet.
 - **New R package in a post:** in R, `renv::install("name")`, use it in the post, then `renv::snapshot()`.
 - **Update the R packages:** `renv::update()`, render, then `renv::snapshot()`. To undo it before the snapshot: `renv::restore()`.
 - **R:** install the new version with `rig`, run `renv::restore()`, then `renv::snapshot()`, and change it in this file.

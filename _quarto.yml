@@ -4,6 +4,7 @@ project:
   type: website
   output-dir: _site
   brand: _brand.yml
+  pre-render: resources/scripts/modified-dates.ts # `date-modified` of posts
   preview:
     port: 4815
 
@@ -103,6 +104,23 @@ format:
         - kind: float
           reference-prefix: Audio
           key: aud
+        - kind: float
+          reference-prefix: Quote
+          key: quo
+        - kind: float
+          reference-prefix: Document
+          key: doc
+        - kind: float
+          reference-prefix: Website
+          key: web
+        - kind: float
+          reference-prefix: Axiom
+          key: axm
+          caption-location: top
+        - kind: float
+          reference-prefix: Assumption
+          key: asm
+          caption-location: top
 
     comments: 
       giscus:
@@ -111,6 +129,9 @@ format:
         mapping: pathname
         reactions-enabled: true
         loading: lazy
+
+language:
+  crossref-alg-prefix: Algorithm # Quarto writes "alg."
 
 execute:
   freeze: auto

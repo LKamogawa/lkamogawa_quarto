@@ -19,7 +19,7 @@ Leonardo Kamogawa's personal website and blog, https://lkamogawa.com, made with 
 - Run a full `quarto render` (no file name) after every fixed issue and before committing `_site/`. Otherwise ask first.
 - `quarto preview` (port 4815) also writes to `_site/`, shows drafts as published and leaves old search entries. Stop it and render before committing.
 - `blog/` has `freeze: auto`: R code runs again only when the post's own file changes. After changing `_brand.yml` colours, `.Rprofile` or a data file, render each post with plots alone, then the whole site. Commit `_freeze/` too.
-- A render that passes doesn't prove a change shows up: look for it in the generated HTML or CSS. Tell Leonardo what to look at, on desktop and phone, in both themes. Use the theme page for styles.
+- A render that passes doesn't prove a change shows up: look for it in the generated HTML or CSS. Tell Leonardo what to look at, on desktop and phone, in both themes. Use the cheat sheet for styles.
 
 ## Versions
 
@@ -42,7 +42,9 @@ Leonardo Kamogawa's personal website and blog, https://lkamogawa.com, made with 
 | Switches ggplot2 plots between light and dark | `resources/js/r-plots.html` |
 | Look of `echarts4r` charts | `resources/js/echarts-theme.html` |
 | Defaults for posts | `blog/_metadata.yml` |
-| Theme page, to test styles | `blog/00-theme_page/` |
+| Cheat sheet, to test styles and as a reference for posts | `blog/cheat-sheet/` |
+| Writes `date-modified` in changed posts, before a full render | `resources/scripts/modified-dates.ts` |
+| Reading time of posts, and the title block that shows it | `resources/lua/reading-time.lua`, `resources/templates/title-metadata.html` |
 | Logo and favicon | `resources/img/kamogawa_hanko.svg` |
 | Business card (2080 px wide) and social preview (1200 px) | `resources/img/business-card.png`, `social-preview.png`. Export both when the card changes. 4096 px original: `git show 15d292d:resources/img/opengraph.png` |
 | `embedio`, for audio, PDF and webpages. No slides | `_extensions/coatless-quarto/embedio/` |
@@ -74,8 +76,10 @@ Leonardo Kamogawa's personal website and blog, https://lkamogawa.com, made with 
 
 ## Posts
 
-- One folder each: `blog/<name>/index.qmd`. Drafts by default; `draft: false` publishes. Drafts are `unlinked`, by Leonardo's choice: not listed, but reachable by URL. That includes the theme page.
+- One folder each: `blog/<name>/index.qmd`. Drafts by default; `draft: false` publishes. Drafts are `unlinked`, by Leonardo's choice: not listed, but reachable by URL. That includes the cheat sheet.
 - Mermaid diagrams: `fig-alt` doesn't reach screen readers. Write the alt text in the diagram, as `accDescr: ...`. They load only in pages that have one.
-- Custom cross-references: `vid` (Video) and `aud` (Audio). Quotes have no type of their own: a citation gives the source. A post with citations has its own `references.bib` in its folder. To label a code block with annotations, put the block, its notes and the caption in a `#lst-` div: a label on the block itself removes the annotations.
+- Custom cross-references (`_quarto.yml`): `vid` (Video), `aud` (Audio), `quo` (Quote), `doc` (Document), `web` (Website), `axm` (Axiom) and `asm` (Assumption). In these the name or caption is the last paragraph. The other maths types are Quarto's own, with the name as a `##` heading. Citations use Quarto's default style, Chicago author-date. A post with citations has its own `references.bib` in its folder. To label a code block with annotations, put the block, its notes and the caption in a `#lst-` div: a label on the block itself removes the annotations.
+- `date-modified` isn't a commit hook because `_site/` is rendered before the commit. For technical changes to posts, render with `KEEP_DATES=1`.
+- `title-metadata.html` is a copy of Quarto's file with the reading time added: compare it with the new one after a Quarto update.
 - Giscus comments are on by default. Other pages turn off `comments` and `repo-actions`.
 - The Quarto skills come from the `quarto@posit-dev-skills` plugin (install commands in `README.md`). This file wins over them.
