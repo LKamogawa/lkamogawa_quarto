@@ -80,6 +80,7 @@ format:
     highlight-style:
       light: arrow
       dark: resources/styles/flexoki-dark.theme
+    canonical-url: true # tells search engines the official address of each page
     respect-user-color-scheme: true # start in dark mode if the visitor's device uses it
     toc: true
     toc-location: left

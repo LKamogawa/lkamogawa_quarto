@@ -57,6 +57,7 @@ Leonardo Kamogawa's personal website and professional blog, https://lkamogawa.co
 - **404**: `404.qmd`, with a cat.
 - The cat, the Quarto logo and the licence icons load from their original URLs. That's Leonardo's choice: don't replace them with local copies.
 - About and License moved from `about/about` and `license/license`. The `aliases` in their frontmatter redirect the old addresses; keep them.
+- Addresses are permanent. Don't rename or move a page, a post folder or a CV without asking, and add the old address to its `aliases` if it moves. `canonical-url: true` in `_quarto.yml` gives each page its official address.
 
 ### Posts
 
