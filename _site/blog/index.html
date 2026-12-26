@@ -53,9 +53,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-020a2c33e68d96295cc1646531f34e3a.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-63e29d4bcff6c0bddae96bd3fe5411e7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-9d9e9239a294ce286ba54ab1751f8021.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-63e29d4bcff6c0bddae96bd3fe5411e7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-1a048bea248d892ffc4f807568b24b77.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-228cfdac33b897eb06ffd4593263977a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-1a048bea248d892ffc4f807568b24b77.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -458,6 +458,90 @@ window.Quarto = {
 
 
 </main> <!-- /main -->
+<script>
+// Gives echarts4r charts the colours of _brand.yml and the fonts of the site,
+// in the light and the dark theme. Charts with their own e_theme() keep it.
+(() => {
+  if (!window.echarts) return; // no charts on this page
+
+  const css = getComputedStyle(document.documentElement);
+  const font = css.getPropertyValue("--bs-font-sans-serif").trim() || "sans-serif";
+
+  const theme = (prefix) => {
+    const colour = (name) => css.getPropertyValue(`--brand-${prefix}${name}`).trim();
+    const dark = prefix !== "";
+    const ink = colour("ink");
+    const muted = colour("muted");
+    const line = colour(dark ? "line" : "sand");
+    const surface = colour(dark ? "code" : "paper");
+    const text = (color, extra) => ({ fontFamily: font, color, ...extra });
+    const axis = {
+      axisLine: { lineStyle: { color: line } },
+      axisTick: { lineStyle: { color: line } },
+      axisLabel: text(muted),
+      nameTextStyle: text(muted),
+      splitLine: { lineStyle: { color: line } },
+      splitArea: { show: false },
+    };
+    return {
+      color: [1, 2, 3, 4, 5, 6, 7].map((n) => colour(`chart-${n}`)),
+      backgroundColor: "transparent",
+      darkMode: dark,
+      textStyle: text(ink),
+      title: {
+        top: 0,
+        padding: 0,
+        textStyle: text(ink, { fontWeight: "bold", fontSize: 20 }),
+        subtextStyle: text(muted, { fontSize: 14 }),
+      },
+      legend: { textStyle: text(ink), inactiveColor: line },
+      tooltip: {
+        backgroundColor: surface,
+        borderColor: line,
+        textStyle: text(ink),
+        axisPointer: { lineStyle: { color: muted }, crossStyle: { color: muted } },
+      },
+      categoryAxis: { ...axis, splitLine: { show: false } },
+      valueAxis: axis,
+      timeAxis: axis,
+      logAxis: axis,
+      line: { symbol: "circle", symbolSize: 8, lineStyle: { width: 2 } },
+    };
+  };
+
+  echarts.registerTheme("site-light", theme(""));
+  echarts.registerTheme("site-dark", theme("dark-"));
+  const current = () =>
+    document.body.classList.contains("quarto-dark") ? "site-dark" : "site-light";
+
+  const charts = new Set();
+  const init = echarts.init;
+  echarts.init = (element, chosen, options) => {
+    const chart = init(element, chosen || current(), options);
+    if (!chosen) charts.add(chart);
+    return chart;
+  };
+
+  const update = () =>
+    charts.forEach((chart) => {
+      if (chart.isDisposed()) charts.delete(chart);
+      else chart.setTheme(current());
+    });
+
+  // The light/dark switch changes the class of the page
+  let shown = current();
+  new MutationObserver(() => {
+    if (current() !== shown) {
+      shown = current();
+      update();
+    }
+  }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+
+  // A canvas doesn't redraw by itself when a font arrives
+  Promise.all(["normal", "bold"].map((w) => document.fonts.load(`${w} 14px ${font}`)))
+    .then(update, () => {});
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

@@ -6,3 +6,4 @@ date-format: iso
 
 execute:
   freeze: auto
+include-after-body: ../resources/js/echarts-theme.html # look of echarts4r charts

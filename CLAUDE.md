@@ -38,6 +38,7 @@ Leonardo Kamogawa's personal website and blog, https://lkamogawa.com, made with 
 | Code highlighting, dark theme (light: Quarto's `arrow`) | `resources/styles/flexoki-dark.theme` |
 | Home page only | `resources/styles/homepage.css` |
 | Activates `renv`; colours of R plots | `.Rprofile` |
+| Look of `echarts4r` charts | `resources/js/echarts-theme.html` |
 | Defaults for posts | `blog/_metadata.yml` |
 | Theme page, to test styles | `blog/00-theme_page/` |
 | Logo and favicon | `resources/img/kamogawa_hanko.svg` |
@@ -53,6 +54,7 @@ Leonardo Kamogawa's personal website and blog, https://lkamogawa.com, made with 
 - The light colours are Leonardo's design choice, based on Flexoki: don't change them unless asked. The dark ones (`dark-<name>`) are official Flexoki values. The Home background is an SVG, once per theme, with colours typed by hand.
 - Don't set `primary` in `_brand.yml` without checking: Quarto's blue elements depend on it.
 - R plots are images with the light colours in both themes. `.Rprofile` sets background, text and grid for ggplot2 4.0 or later, and the background of base R plots. Data series keep ggplot2's colours.
+- `echarts4r` is the package for charts. `echarts-theme.html`, included in every post, gives them the site's fonts and the `chart-<n>` and `dark-chart-<n>` colours, and follows the light/dark switch. Charts with their own `e_theme()` keep it. The order of the colours was checked for colour-blind readers: check it again if one changes.
 - Fonts: Cooper Hewitt for headings and interface (weights 100, normal and bold only; `h6` uses 100), Charter for text, mononoki for code.
 - `$code-annotation-higlight-bg` and `-color` are Quarto's own spelling.
 

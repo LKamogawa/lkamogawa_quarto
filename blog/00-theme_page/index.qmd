@@ -150,6 +150,27 @@ ggplot(penguins, aes(bill_len, bill_dep, colour = species)) +
 summary(penguins$bill_len)
 ```
 
+### Interactive chart
+
+```{r}
+#| label: fig-orange
+#| echo: true
+#| fig-cap: "Placeholder caption of an interactive chart made with echarts4r."
+library(echarts4r)
+
+Orange |>
+  transform(Tree = paste("Tree", Tree)) |>
+  dplyr::group_by(Tree) |>
+  e_charts(age) |>
+  e_line(circumference) |>
+  e_title("Growth of orange trees", "Trunk circumference (mm)") |>
+  e_axis_labels(x = "Age (days)") |>
+  e_tooltip(trigger = "axis") |>
+  e_aria(enabled = TRUE)
+```
+
+@fig-orange is a cross-reference to an interactive chart.
+
 ## Equations
 
 Inline: $e^{i\pi} + 1 = 0$. On its own line:

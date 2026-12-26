@@ -13,6 +13,16 @@ color:
     paper: "#fffcf0"       # page, navbar, footer, home buttons (Flexoki paper)
     sand: "#e6e4d9"        # home buttons on hover (base-100)
     ink: "#100f0f"         # text (black)
+    muted: "#6f6e69"        # secondary text in charts (base-600)
+    # Series of echarts4r charts. The order keeps neighbours distinct, also for
+    # colour-blind readers: check it again if a colour changes
+    chart-1: "#e60033"       # red
+    chart-2: "#4385be"       # blue-400
+    chart-3: "#87285e"       # magenta-700
+    chart-4: "#879a39"       # green-400
+    chart-5: "#8b7ec8"       # purple-400
+    chart-6: "#9d4310"       # orange-700
+    chart-7: "#ad8301"       # yellow-600
     # Dark theme
     dark-red: "#e8705f"    # titles and links (red-300)
     dark-red-hover: "#f89a8a" # links on hover (red-200)
@@ -28,6 +38,13 @@ color:
     dark-green: "#879a39"  # tip callouts (green-400)
     dark-orange: "#da702c" # warning callouts (orange-400)
     dark-yellow: "#d0a215" # caution callouts (yellow-400)
+    dark-chart-1: "#e8705f"  # red-300
+    dark-chart-2: "#4385be"  # blue-400
+    dark-chart-3: "#b74583"  # magenta-500
+    dark-chart-4: "#879a39"  # green-400
+    dark-chart-5: "#8b7ec8"  # purple-400
+    dark-chart-6: "#bc5215"  # orange-600
+    dark-chart-7: "#be9207"  # yellow-500
   foreground:
     light: ink
     dark: dark-ink

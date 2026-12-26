@@ -49,6 +49,10 @@ I write the texts. Claude writes the alt texts and works on the design and the s
 
 Create `blog/<name>/index.qmd`. It's a draft until I add `draft: false` at the top. Drafts aren't listed, but anyone with the address can read them.
 
+### Charts
+
+I use `echarts4r`. Charts get the colours and fonts of the site by themselves, in both themes. There's an example in the theme page. Add `e_aria(enabled = TRUE)` to describe the chart to screen readers.
+
 ### Keep links working
 
 A page's address is its folder: `blog/<name>/index.qmd` is `/blog/<name>/`. Changing the title or the text doesn't break it.
@@ -66,7 +70,7 @@ A page's address is its folder: `blog/<name>/index.qmd` is `/blog/<name>/`. Chan
 
 ### Colours and fonts
 
-They're in `_brand.yml`, for the light and the dark theme. After changing a colour, render each post that has plots on its own (`quarto render blog/<name>/index.qmd`), then the whole site. The Home background has its own colours, in `resources/styles/homepage.css`.
+They're in `_brand.yml`, for the light and the dark theme. After changing a colour, render each post that has ggplot2 or base R plots on its own (`quarto render blog/<name>/index.qmd`), then the whole site. The Home background has its own colours, in `resources/styles/homepage.css`.
 
 ## Publish
 
