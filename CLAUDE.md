@@ -25,6 +25,7 @@ Leonardo Kamogawa's personal website and blog, https://lkamogawa.com, made with 
 
 - Quarto is fixed by `quarto-required` in `_quarto.yml`, R and its packages by `renv.lock`. Don't update them unless asked. Steps in `README.md`.
 - `renv` is active in this folder: a package a post needs must be installed with `renv::install()` and saved with `renv::snapshot()`.
+- One `renv.lock` for the whole site, by Leonardo's choice. After an update, don't render old posts on their own: that runs their code with the new versions. Fix for a broken one in `README.md`.
 - `.Rprofile` doesn't load the personal `~/.Rprofile`, so every computer gives the same result.
 
 ## Where things are

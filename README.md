@@ -70,7 +70,7 @@ A page's address is its folder: `blog/<name>/index.qmd` is `/blog/<name>/`. Chan
 
 ### Colours and fonts
 
-They're in `_brand.yml`, for the light and the dark theme. After changing a colour, render each post that has ggplot2 or base R plots on its own (`quarto render blog/<name>/index.qmd`), then the whole site. The Home background has its own colours, in `resources/styles/homepage.css`.
+They're in `_brand.yml`, for the light and the dark theme. After changing a colour, render each post that has ggplot2 or base R plots on its own (`quarto render blog/<name>/index.qmd`), then the whole site. This runs their R code again: see "Old posts after an update". The Home background has its own colours, in `resources/styles/homepage.css`.
 
 ## Publish
 
@@ -83,10 +83,28 @@ They're in `_brand.yml`, for the light and the dark theme. After changing a colo
 
 ## Maintenance
 
-Update one thing at a time. After each update, render each post with R code on its own, then the whole site, check Home and the theme page (`blog/00-theme_page/`), and commit.
+Update one thing at a time. After each update, render the theme page on its own as a test (`quarto render blog/00-theme_page/index.qmd`), then the whole site. Check it and Home, and commit.
 
 - **Quarto:** install the new version, then change it in `_quarto.yml` (`quarto-required`) and in this file.
 - **New R package in a post:** in R, `renv::install("name")`, use it in the post, then `renv::snapshot()`.
 - **Update the R packages:** `renv::update()`, render, then `renv::snapshot()`. To undo it before the snapshot: `renv::restore()`.
 - **R:** install the new version with `rig`, run `renv::restore()`, then `renv::snapshot()`, and change it in this file.
+
+### Old posts after an update
+
+A full `quarto render` reuses their saved results, so updates don't affect them. Their R code runs again, with the new versions, only if I edit the post or render it on its own. Then I check the result before committing.
+
+If a post breaks, I give it its old packages:
+
+1. Find the commit from when it last worked: `git log -- blog/<name>/index.qmd`.
+2. Save the package versions of that commit next to the post:
+
+   ```bash
+   git show <commit>:renv.lock > blog/<name>/renv.lock
+   ```
+
+3. Start the first R block of the post with `renv::use(lockfile = "renv.lock")`.
+
+### Cloudflare
+
 - **`www.lkamogawa.com`** redirects to the main address with a Redirect Rule in Cloudflare. It needs the `www` DNS record and custom domain.
