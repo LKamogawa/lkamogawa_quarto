@@ -101,8 +101,8 @@ format:
           reference-prefix: Video
           key: vid
         - kind: float
-          reference-prefix: Quote
-          key: quo
+          reference-prefix: Audio
+          key: aud
 
     comments: 
       giscus:

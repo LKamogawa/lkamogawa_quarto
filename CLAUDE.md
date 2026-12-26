@@ -38,7 +38,8 @@ Leonardo Kamogawa's personal website and blog, https://lkamogawa.com, made with 
 | How both themes use them | `resources/styles/styles.scss` |
 | Code highlighting, dark theme (light: Quarto's `arrow`) | `resources/styles/flexoki-dark.theme` |
 | Home page only | `resources/styles/homepage.css` |
-| Activates `renv`; colours of R plots | `.Rprofile` |
+| Activates `renv`; draws R plots with the site's colours | `.Rprofile` |
+| Switches ggplot2 plots between light and dark | `resources/js/r-plots.html` |
 | Look of `echarts4r` charts | `resources/js/echarts-theme.html` |
 | Defaults for posts | `blog/_metadata.yml` |
 | Theme page, to test styles | `blog/00-theme_page/` |
@@ -54,8 +55,8 @@ Leonardo Kamogawa's personal website and blog, https://lkamogawa.com, made with 
 - CSS files use `var(--site-<name>)`, which changes with the theme; `var(--brand-<name>)` doesn't.
 - The light colours are Leonardo's design choice, based on Flexoki: don't change them unless asked. The dark ones (`dark-<name>`) are official Flexoki values. The Home background is an SVG, once per theme, with colours typed by hand.
 - Don't set `primary` in `_brand.yml` without checking: Quarto's blue elements depend on it.
-- R plots are images with the light colours in both themes. `.Rprofile` sets background, text and grid for ggplot2 4.0 or later, and the background of base R plots. Data series keep ggplot2's colours.
-- `echarts4r` is the package for charts. `echarts-theme.html`, included in every post, gives them the site's fonts and the `chart-<n>` and `dark-chart-<n>` colours, and follows the light/dark switch. Charts with their own `e_theme()` keep it. The order of the colours was checked for colour-blind readers: check it again if one changes.
+- ggplot2 plots: `.Rprofile` draws each one twice, `<name>-light.png` and `<name>-dark.png`. The page has only the light one, so numbers, captions and feeds stay normal, and `r-plots.html` swaps the file. Don't use Quarto's `renderings` option: it breaks cross-references to labelled plots. It needs ggplot2 4.0 or later, and `png` for the image widths. Data series keep ggplot2's colours. Only the light version for base R plots, `print(plot)` and formats other than PNG.
+- `echarts4r` is the package for charts. `echarts-theme.html`, included in every post, gives them the site's fonts and the `chart-<n>` and `dark-chart-<n>` colours, and follows the light/dark switch. Charts with their own `e_theme()` keep it. It also puts a picture of the chart in the hover cards of cross-references, which can't copy a canvas. The order of the colours was checked for colour-blind readers: check it again if one changes.
 - Fonts: Cooper Hewitt for headings and interface (weights 100, normal and bold only; `h6` uses 100), Charter for text, mononoki for code.
 - `$code-annotation-higlight-bg` and `-color` are Quarto's own spelling.
 
@@ -74,6 +75,7 @@ Leonardo Kamogawa's personal website and blog, https://lkamogawa.com, made with 
 ## Posts
 
 - One folder each: `blog/<name>/index.qmd`. Drafts by default; `draft: false` publishes. Drafts are `unlinked`, by Leonardo's choice: not listed, but reachable by URL. That includes the theme page.
-- Custom cross-references: `vid` (Video) and `quo` (Quote).
+- Mermaid diagrams: `fig-alt` doesn't reach screen readers. Write the alt text in the diagram, as `accDescr: ...`. They load only in pages that have one.
+- Custom cross-references: `vid` (Video) and `aud` (Audio). Quotes have no type of their own: a citation gives the source. A post with citations has its own `references.bib` in its folder. To label a code block with annotations, put the block, its notes and the caption in a `#lst-` div: a label on the block itself removes the annotations.
 - Giscus comments are on by default. Other pages turn off `comments` and `repo-actions`.
 - The Quarto skills come from the `quarto@posit-dev-skills` plugin (install commands in `README.md`). This file wins over them.

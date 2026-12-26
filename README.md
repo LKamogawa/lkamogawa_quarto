@@ -49,9 +49,13 @@ I write the texts. Claude writes the alt texts and works on the design and the s
 
 Create `blog/<name>/index.qmd`. It's a draft until I add `draft: false` at the top. Drafts aren't listed, but anyone with the address can read them.
 
+To cite sources, I put a `references.bib` in the folder of the post, add `bibliography: references.bib` at the top, and write `[@key]` in the text. The theme page has examples of this and of everything else a post can use.
+
 ### Charts
 
 I use `echarts4r`. Charts get the colours and fonts of the site by themselves, in both themes. There's an example in the theme page. Add `e_aria(enabled = TRUE)` to describe the chart to screen readers.
+
+`ggplot2` plots are drawn twice, for the light and the dark theme, and follow the switch too. To change their look, add `theme(...)`. A complete theme, such as `theme_minimal()`, replaces the colours of the site, so the plot stays white in both. Base R plots are always light.
 
 ### Keep links working
 

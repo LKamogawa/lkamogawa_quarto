@@ -53,9 +53,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-020a2c33e68d96295cc1646531f34e3a.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-1a048bea248d892ffc4f807568b24b77.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-228cfdac33b897eb06ffd4593263977a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-1a048bea248d892ffc4f807568b24b77.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-5c38e0864afcc113f16a570f912531af.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-70e6954c6fd35c7248e1eccdbb35ec89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-5c38e0864afcc113f16a570f912531af.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -537,9 +537,61 @@ window.Quarto = {
     }
   }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
 
+  // Hover cards of cross-references copy the HTML of a chart, but not what is
+  // drawn on its canvas: show a picture of the chart there
+  const fillCard = (card) =>
+    card.querySelectorAll(".echarts4r").forEach((copy) => {
+      const chart = [...charts].find((c) => !c.isDisposed() && c.getDom().id === copy.id);
+      if (!chart) return;
+      const picture = new Image(chart.getWidth(), chart.getHeight());
+      picture.src = chart.getDataURL({ pixelRatio: 2, backgroundColor: "transparent" });
+      picture.alt = chart.getDom().getAttribute("aria-label") || "";
+      picture.className = "img-fluid";
+      copy.replaceWith(picture);
+      card._tippy?.popperInstance?.update(); // the card is smaller now
+    });
+  new MutationObserver((changes) =>
+    changes.forEach((change) =>
+      change.addedNodes.forEach((node) => {
+        if (node.nodeType !== Node.ELEMENT_NODE) return;
+        const card = node.closest("[data-tippy-root]");
+        if (card) fillCard(card);
+      }),
+    ),
+  ).observe(document.body, { childList: true, subtree: true });
+
   // A canvas doesn't redraw by itself when a font arrives
   Promise.all(["normal", "bold"].map((w) => document.fonts.load(`${w} 14px ${font}`)))
     .then(update, () => {});
+})();
+</script>
+<script>
+// Shows the version of each ggplot2 plot that matches the theme of the page.
+// .Rprofile draws both: `<name>-light.png`, used in the page, and `<name>-dark.png`
+(() => {
+  const plots = [...document.querySelectorAll('img[src*="/figure-html/"][src$="-light.png"]')];
+  if (!plots.length) return; // no ggplot2 plots on this page
+
+  let shown = "light";
+  const update = () => {
+    const theme = document.body.classList.contains("quarto-dark") ? "dark" : "light";
+    if (theme === shown) return;
+    shown = theme;
+    plots.forEach((img) => {
+      const file = img.getAttribute("src").replace(/-(light|dark)\.png$/, `-${theme}.png`);
+      img.src = file;
+      const link = img.closest("a.lightbox"); // the enlarged picture
+      if (link) link.href = file;
+    });
+    window.lightboxQuarto?.reload();
+  };
+
+  update();
+  // The light/dark switch changes the class of the page
+  new MutationObserver(update).observe(document.body, {
+    attributes: true,
+    attributeFilter: ["class"],
+  });
 })();
 </script>
 <script id="quarto-html-after-body" type="application/javascript">

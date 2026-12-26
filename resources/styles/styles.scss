@@ -41,10 +41,18 @@ $code-annotation-higlight-bg: if($dark-mode, $brand-dark-sand, lighten($red, 50%
 $code-annotation-higlight-color: $code-block-border-left;
 $btn-code-copy-color-active: $red;
 
+// Mermaid diagrams
+$mermaid-node-bg-color: $code-bg;
+$mermaid-node-fg-color: $outer;
+$mermaid-label-fg-color: $text;
+$mermaid-label-bg-color: $paper;
+$mermaid-edge-color: if($dark-mode, $brand-dark-muted, $brand-muted);
+
 // Dark theme only: "null" keeps Quarto's own value in the light one
 $input-group-addon-bg: if($dark-mode, $brand-dark-button, null);
 $form-select-indicator-color: if($dark-mode, $brand-dark-ink, null);
 $blockquote-border-color: if($dark-mode, $brand-dark-line, null);
+$nav-tabs-link-active-color: if($dark-mode, $brand-dark-ink, null);
 $toc-inactive-border: if($dark-mode, $brand-dark-line, null);
 $callout-color-note: if($dark-mode, $brand-dark-blue, null);
 $callout-color-tip: if($dark-mode, $brand-dark-green, null);
@@ -151,7 +159,21 @@ div.quarto-about-trestles {
   margin-bottom: 2rem;
 }
 
-// Quotes with a caption: aligned to the left, like the simple ones
-figure.quarto-float-quo blockquote {
-  text-align: left;
+// Tables wider than the screen scroll on their own
+main div:has(> table.table) {
+  overflow-x: auto;
+}
+
+// Diagrams: mermaid gives the labels of arrows a pale grey box
+svg .edgeLabel :is(p, .labelBkg, .edgeLabel) {
+  background-color: $paper !important;
+}
+
+// Quotes: in italic, with emphasis inside them upright
+blockquote {
+  font-style: italic;
+
+  em {
+    font-style: normal;
+  }
 }

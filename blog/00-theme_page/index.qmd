@@ -4,6 +4,7 @@ subtitle: "Testing styles"
 description: Should I use the description field?
 date: 2026-02-02
 categories: [Theme, Quarto, CSS]
+bibliography: references.bib
 ---
 
 # About this site
@@ -16,9 +17,11 @@ This page is meant to be accessed only when you are rendering this [Quarto](http
 
 ## Images
 
-![PNG](../../resources/img/business-card.png){fig-alt="Business card of Leonardo Kamogawa, with a round red Japanese seal of the family name. It reads: Mathematician, Software Engineering, Lifelong Learner. Sharing knowledge with frolicsome minds. Web: www.lkamogawa.com."}
+![PNG](../../resources/img/business-card.png){#fig-png fig-alt="Business card of Leonardo Kamogawa, with a round red Japanese seal of the family name. It reads: Mathematician, Software Engineering, Lifelong Learner. Sharing knowledge with frolicsome minds. Web: www.lkamogawa.com."}
 
-![](../../resources/img/kamogawa_hanko.svg){fig-alt="Round red Japanese seal of the Kamogawa family name."}
+![SVG](../../resources/img/kamogawa_hanko.svg){#fig-svg fig-alt="Round red Japanese seal of the Kamogawa family name."}
+
+@fig-png and @fig-svg are cross-references to images.
 
 ## Code
 
@@ -27,6 +30,8 @@ This page is meant to be accessed only when you are rendering this [Quarto](http
 `R Code below`
 
 ### Block
+
+::: {#lst-penguins}
 
 ```r
 library(tidyverse)
@@ -49,42 +54,81 @@ which_penguin(data, "Adelie")
 1. Take `penguins`, and then,
 2. add new columns for the bill ratio and bill area.
 
+Placeholder caption of a code block.
+:::
+
+@lst-penguins is a cross-reference to a code block.
+
+### Long line
+
+```r
+long_line <- c("This line is too long for most screens, so it has to scroll sideways", "instead of making the whole page wider", "on a phone or on a computer")
+```
+
+## Tabs
+
+::: {.panel-tabset}
+
+### R
+
+```r
+mean(c(1, 2, 3))
+```
+
+### Python
+
+```python
+sum([1, 2, 3]) / 3
+```
+
+:::
+
 ## Callouts
 
 ### Note
 
-:::{.callout-note}
+:::{#nte-example .callout-note}
 Note that there are five types of callouts, including: 
 `note`, `tip`, `warning`, `caution`, and `important`.
 :::
 
+@nte-example is a cross-reference to a note.
+
 #### Tip
 
-:::{.callout-tip}
+:::{#tip-example .callout-tip}
 ## Title
 
 This callout has a title.
 :::
 
+@tip-example is a cross-reference to a tip.
+
 ##### Warning
 
-:::{.callout-warning collapse="true" title="Do not open!"}
+:::{#wrn-example .callout-warning collapse="true" title="Do not open!"}
 I've warned you!
 :::
 
+@wrn-example is a cross-reference to a warning.
+
 ###### Caution
 
-:::{.callout-caution}
+:::{#cau-example .callout-caution}
 Note that there are five types of callouts, including: 
 `note`, `tip`, `warning`, `caution`, and `important`.
 :::
+
+@cau-example is a cross-reference to a caution.
 
 ### Important
 
-:::{.callout-important}
+:::{#imp-example .callout-important}
 Note that there are five types of callouts, including: 
 `note`, `tip`, `warning`, `caution`, and `important`.
 :::
+
+@imp-example is a cross-reference to an important callout.
 
 ## Lists
 
@@ -126,6 +170,18 @@ aggregate(cbind(bill_len, bill_dep) ~ species, data = penguins, FUN = mean) |>
   knitr::kable(digits = 1, col.names = c("Species", "Bill length (mm)", "Bill depth (mm)"))
 ```
 
+@tbl-penguins is a cross-reference to a table made with R.
+
+### Wide
+
+```{r}
+#| label: tbl-wide
+#| tbl-cap: "Placeholder caption of a wide table."
+knitr::kable(head(mtcars, 4))
+```
+
+@tbl-wide is a cross-reference to a wide table.
+
 ## Executed code
 
 The code of this chunk is folded.
@@ -150,6 +206,42 @@ ggplot(penguins, aes(bill_len, bill_dep, colour = species)) +
 summary(penguins$bill_len)
 ```
 
+### Messages, warnings and errors
+
+```{r}
+#| echo: true
+#| code-fold: false
+#| message: true
+#| warning: true
+#| error: true
+message("Placeholder of a message.")
+warning("Placeholder of a warning.")
+stop("Placeholder of an error.")
+```
+
+### Figures side by side
+
+```{r}
+#| label: fig-sides
+#| fig-cap: "Placeholder caption of two figures."
+#| fig-subcap:
+#|   - "Placeholder caption of the first figure."
+#|   - "Placeholder caption of the second figure."
+#| fig-alt:
+#|   - "Bar chart of the number of penguins per species: 152 Adelie, 68 Chinstrap and 124 Gentoo."
+#|   - "Box plots of body mass for three penguin species. Gentoo penguins are the heaviest, and Adelie and Chinstrap penguins weigh about the same."
+#| layout-ncol: 2
+ggplot(penguins, aes(species)) +
+  geom_bar() +
+  labs(x = "Species", y = "Penguins")
+
+ggplot(penguins, aes(species, body_mass)) +
+  geom_boxplot() +
+  labs(x = "Species", y = "Body mass (g)")
+```
+
+@fig-sides is a cross-reference to both figures, and @fig-sides-2 to one of them.
+
 ### Interactive chart
 
 ```{r}
@@ -171,6 +263,21 @@ Orange |>
 
 @fig-orange is a cross-reference to an interactive chart.
 
+## Diagrams
+
+```{mermaid}
+%%| label: fig-diagram
+%%| fig-cap: "Placeholder caption of a diagram."
+flowchart LR
+  accDescr: Flow chart. An idea becomes a draft. If the draft is ready, it is published. If not, it goes back to being a draft.
+  A[Idea] --> B(Draft)
+  B --> C{Ready?}
+  C -->|Yes| D[Published]
+  C -->|No| B
+```
+
+@fig-diagram is a cross-reference to a diagram.
+
 ## Equations
 
 Inline: $e^{i\pi} + 1 = 0$. On its own line:
@@ -185,14 +292,11 @@ $$ {#eq-mean}
 
 > Placeholder of a simple block quote. It has a second sentence, to be longer than one line on most screens.
 
-::: {#quo-example}
+> Placeholder of a quote with its source. [@placeholder2026, p. 10]
 
-> Placeholder of a quote with a caption.
+## Citations
 
-Placeholder caption of a quote.
-:::
-
-@quo-example is a cross-reference to a quote.
+@wickham2016 is a citation inside a sentence. This one is at the end of a sentence [@gorman2014]. The list of references is at the end of the page.
 
 ## Videos
 
@@ -219,12 +323,34 @@ These examples use the `embedio` extension.
 
 ### Audio
 
-{{< audio audio.mp3 caption="Placeholder caption of a sound." download-link="true" >}}
+::: {#aud-example}
+
+{{< audio audio.mp3 download-link="true" >}}
+
+Placeholder caption of a sound.
+:::
+
+@aud-example is a cross-reference to a sound.
 
 ### PDF
 
+::: {#fig-pdf}
+
 {{< pdf ../../resources/cv/leonardo-kamogawa-cv-data-scientist.pdf height="400px" >}}
+
+Placeholder caption of a PDF.
+:::
+
+@fig-pdf is a cross-reference to a PDF.
 
 ### Webpage
 
-{{< html embed.html height="200px" >}}
+::: {#fig-webpage}
+
+{{< html https://hyperpyrus.lkamogawa.com/ height="400px" >}}
+
+Placeholder caption of a webpage.
+:::
+
+@fig-webpage is a cross-reference to a webpage.
+

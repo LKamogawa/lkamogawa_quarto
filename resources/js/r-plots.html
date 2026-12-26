@@ -1,0 +1,29 @@
+<script>
+// Shows the version of each ggplot2 plot that matches the theme of the page.
+// .Rprofile draws both: `<name>-light.png`, used in the page, and `<name>-dark.png`
+(() => {
+  const plots = [...document.querySelectorAll('img[src*="/figure-html/"][src$="-light.png"]')];
+  if (!plots.length) return; // no ggplot2 plots on this page
+
+  let shown = "light";
+  const update = () => {
+    const theme = document.body.classList.contains("quarto-dark") ? "dark" : "light";
+    if (theme === shown) return;
+    shown = theme;
+    plots.forEach((img) => {
+      const file = img.getAttribute("src").replace(/-(light|dark)\.png$/, `-${theme}.png`);
+      img.src = file;
+      const link = img.closest("a.lightbox"); // the enlarged picture
+      if (link) link.href = file;
+    });
+    window.lightboxQuarto?.reload();
+  };
+
+  update();
+  // The light/dark switch changes the class of the page
+  new MutationObserver(update).observe(document.body, {
+    attributes: true,
+    attributeFilter: ["class"],
+  });
+})();
+</script>

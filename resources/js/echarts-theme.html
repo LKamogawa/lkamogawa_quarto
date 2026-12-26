@@ -77,6 +77,29 @@
     }
   }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
 
+  // Hover cards of cross-references copy the HTML of a chart, but not what is
+  // drawn on its canvas: show a picture of the chart there
+  const fillCard = (card) =>
+    card.querySelectorAll(".echarts4r").forEach((copy) => {
+      const chart = [...charts].find((c) => !c.isDisposed() && c.getDom().id === copy.id);
+      if (!chart) return;
+      const picture = new Image(chart.getWidth(), chart.getHeight());
+      picture.src = chart.getDataURL({ pixelRatio: 2, backgroundColor: "transparent" });
+      picture.alt = chart.getDom().getAttribute("aria-label") || "";
+      picture.className = "img-fluid";
+      copy.replaceWith(picture);
+      card._tippy?.popperInstance?.update(); // the card is smaller now
+    });
+  new MutationObserver((changes) =>
+    changes.forEach((change) =>
+      change.addedNodes.forEach((node) => {
+        if (node.nodeType !== Node.ELEMENT_NODE) return;
+        const card = node.closest("[data-tippy-root]");
+        if (card) fillCard(card);
+      }),
+    ),
+  ).observe(document.body, { childList: true, subtree: true });
+
   // A canvas doesn't redraw by itself when a font arrives
   Promise.all(["normal", "bold"].map((w) => document.fonts.load(`${w} 14px ${font}`)))
     .then(update, () => {});
