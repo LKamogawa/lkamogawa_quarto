@@ -31,13 +31,18 @@ footer. The space above and below is equal, with room for the pattern credit */
 }
 
 .bg-link {
-  color: var(--site-ink);
+  color: white;
   position: absolute; 
   bottom: 1rem; 
   right: 1rem;
   font-size: 1em;
-  background-color: var(--site-paper); /* keeps the red link readable */
+  background-color: rgba(0, 0, 0, 0.5);
   padding: 3px;
+}
+
+/* The darker red of the light theme's hover is unreadable on this label */
+.bg-link a:hover {
+  color: var(--site-red) !important;
 }
 
 .quarto-grid-item {
