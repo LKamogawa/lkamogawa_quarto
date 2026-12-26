@@ -25,10 +25,9 @@ The `_` at the start of this file's name keeps Quarto from publishing it as a pa
 - [x] **Unused extension.** Kept: `embedio` is meant for future posts. The theme page now tests it.
 - [x] **Repeated contact details.** Tested: `{{< var >}}` doesn't work in the links of `_quarto.yml` or of the About template (it's printed as plain text), so they stay repeated.
 - [x] **Images from other sites.** Decided: the 404 cat, the Quarto logo and the licence icons keep loading from their original URLs.
-- [ ] **Theme page: online or not?** It's live at `/blog/00-theme_page/`, because drafts are `unlinked`. Its text links to `/custom`, which gives a 404. `draft-mode: gone` in `blog/_metadata.yml` would publish drafts as empty pages instead. Leonardo decides, and fixes the link.
+- [x] **Theme page: online or not?** Decided: drafts stay `unlinked`, so the page is online at `/blog/00-theme_page/`, but nothing links to it.
+- [ ] **Theme page: broken link.** Its text links to `/custom`, which gives a 404. Leonardo fixes the link.
 - [x] **Theme page: missing cases.** It doesn't test tables, equations, block quotes, margin content, executed R code, or the custom Video and Quote cross-references. Add them before the first real post.
-- [ ] **(Leonardo only) CV file details.** Both PDFs carry the title "Leonardo kamogawa" and the author "Leonardo Kamogawa (Japa)", which PDF readers can show. Leonardo decides whether to change them in Canva.
-- [ ] **(Leonardo only) CVs and About disagree.** The English CV gives Argus Solutions as the current job and 2016–2020 for the degree. About says Appsilon, and graduated in 2016. Leonardo checks both CVs. They also show a phone number: decide whether it should be public.
 - [x] **Text edits can be missed in posts with R code.** `freeze: true` in `blog/_metadata.yml` makes a full render reuse the old text until the post is rendered alone. `freeze: auto` renders a post again whenever its file changes.
 - [x] **Plots have a white background.** It stands out on the cream page. Set a transparent or cream background for R plots.
 - [x] **Quotes with a caption are centred**, unlike simple quotes. Align them to the left.
