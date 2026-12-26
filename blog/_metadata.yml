@@ -10,8 +10,9 @@ include-after-body:
   - ../resources/js/echarts-theme.html # look of echarts4r charts
   - ../resources/js/r-plots.html # dark version of ggplot2 plots
 
-# Reading time next to the author and the dates
+# Axioms and assumptions; reading time next to the author and the dates
 filters:
+  - ../resources/lua/math-types.lua
   - ../resources/lua/reading-time.lua
 format:
   html:

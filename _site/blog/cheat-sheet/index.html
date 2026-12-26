@@ -106,9 +106,9 @@ div.csl-indent {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-020a2c33e68d96295cc1646531f34e3a.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-04dcba793ded371e1afb96964289cca8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-8ca05f6b8403824b57f2076e3503054c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-04dcba793ded371e1afb96964289cca8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-d0ec8f038b706b465bce7a342dbc462d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-002934a24da28f07a3b00f4d3ead7722.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-d0ec8f038b706b465bce7a342dbc462d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -143,8 +143,14 @@ div.csl-indent {
 <script src="../../site_libs/quarto-diagram/mermaid.min.js"></script>
 <script src="../../site_libs/quarto-diagram/mermaid-init.js"></script>
 <link href="../../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+<script src="../../site_libs/core-js-2.5.3/shim.min.js"></script>
+<script src="../../site_libs/react-18.2.0/react.min.js"></script>
+<script src="../../site_libs/react-18.2.0/react-dom.min.js"></script>
+<script src="../../site_libs/reactwidget-2.0.0/react-tools.js"></script>
 <link href="../../site_libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
 <script src="../../site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<link href="../../site_libs/reactable-0.4.5/reactable.css" rel="stylesheet">
+<script src="../../site_libs/reactable-binding-0.4.5/reactable.js"></script>
 <script src="../../site_libs/echarts4r-6.1.0/echarts.min.js"></script>
 <script src="../../site_libs/echarts4r-6.1.0/ecStat.min.js"></script>
 <script src="../../site_libs/echarts4r-6.1.0/dataTool.min.js"></script>
@@ -459,6 +465,7 @@ window.Quarto = {
   <li><a href="#markdown" id="toc-markdown" class="nav-link" data-scroll-target="#markdown">Markdown</a></li>
   <li><a href="#from-r-code" id="toc-from-r-code" class="nav-link" data-scroll-target="#from-r-code">From R code</a></li>
   <li><a href="#wide" id="toc-wide" class="nav-link" data-scroll-target="#wide">Wide</a></li>
+  <li><a href="#interactive" id="toc-interactive" class="nav-link" data-scroll-target="#interactive">Interactive</a></li>
   </ul></li>
   <li><a href="#executed-code" id="toc-executed-code" class="nav-link" data-scroll-target="#executed-code">Executed code</a>
   <ul class="collapse">
@@ -535,7 +542,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Reading time</div>
     <div class="quarto-title-meta-contents">
-      <p class="reading-time">7 min</p>
+      <p class="reading-time">10 min</p>
     </div>
   </div>
   
@@ -549,13 +556,13 @@ window.Quarto = {
 <section id="about-this-site" class="level1 page-columns page-full">
 <h1>About this site</h1>
 <p>This page is used to preview how changes in <code>.yml</code>, <code>.css</code> and <code>.scss</code> files affect my blog posts.</p>
-<p>This page is meant to be accessed only when you are rendering this <a href="https://www.quarto.org">Quarto</a> website locally. If you are accessing this page on my <a href="https://www.lkamogawa.com">live website</a>, you can report it as an <em>issue</em> in <a href="https://github.com/LKamogawa/lkamogawa_quarto/issues">this link</a><a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>.</p>
+<p>This page is meant to be accessed only when you are rendering this <a href="https://www.quarto.org" title="Placeholder hover text of a link.">Quarto</a> website locally. If you are accessing this page on my <a href="https://www.lkamogawa.com" title="Placeholder hover text of a link.">live website</a>, you can report it as an <em>issue</em> in <a href="https://github.com/LKamogawa/lkamogawa_quarto/issues" title="Placeholder hover text of a link.">this link</a><a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>.</p>
 <div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;Otherwise, this can be a secret online page.</p></div></div><section id="images" class="level2">
 <h2 class="anchored" data-anchor-id="images">Images</h2>
 <div id="fig-png" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Business card of Leonardo Kamogawa, with a round red Japanese seal of the family name. It reads: Mathematician, Software Engineering, Lifelong Learner. Sharing knowledge with frolicsome minds. Web: www.lkamogawa.com.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-png-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../../resources/img/business-card.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: PNG"><img src="../../resources/img/business-card.png" class="img-fluid figure-img" alt="Business card of Leonardo Kamogawa, with a round red Japanese seal of the family name. It reads: Mathematician, Software Engineering, Lifelong Learner. Sharing knowledge with frolicsome minds. Web: www.lkamogawa.com."></a>
+<a href="../../resources/img/business-card.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: PNG"><img src="../../resources/img/business-card.png" title="Placeholder hover text of an image." class="img-fluid figure-img" alt="Business card of Leonardo Kamogawa, with a round red Japanese seal of the family name. It reads: Mathematician, Software Engineering, Lifelong Learner. Sharing knowledge with frolicsome minds. Web: www.lkamogawa.com."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-png-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: PNG
@@ -565,7 +572,7 @@ Figure&nbsp;1: PNG
 <div id="fig-svg" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Round red Japanese seal of the Kamogawa family name.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-svg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../../resources/img/kamogawa_hanko.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: SVG"><img src="../../resources/img/kamogawa_hanko.svg" class="img-fluid figure-img" alt="Round red Japanese seal of the Kamogawa family name."></a>
+<a href="../../resources/img/kamogawa_hanko.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: SVG"><img src="../../resources/img/kamogawa_hanko.svg" title="Placeholder hover text of another image." class="img-fluid figure-img" alt="Round red Japanese seal of the Kamogawa family name."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-svg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: SVG
@@ -578,39 +585,39 @@ Figure&nbsp;2: SVG
 <h2 class="anchored" data-anchor-id="code">Code</h2>
 <section id="inline" class="level3">
 <h3 class="anchored" data-anchor-id="inline">Inline</h3>
-<p><code>R Code below</code></p>
+<p><code title="Placeholder hover text of inline code.">R Code below</code></p>
 </section>
 <section id="block" class="level3">
 <h3 class="anchored" data-anchor-id="block">Block</h3>
-<div id="lst-penguins" class="listing quarto-float quarto-figure quarto-figure-left anchored">
+<div id="lst-penguins" class="listing quarto-float quarto-figure quarto-figure-left anchored" title="Placeholder hover text of a code block.">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-penguins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Listing&nbsp;1: Placeholder caption of a code block.
 </figcaption>
 <div aria-describedby="lst-penguins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-8"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-8-1"><a href="#annotated-cell-8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="annotated-cell-8-2"><a href="#annotated-cell-8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(palmerpenguins)</span>
-<span id="annotated-cell-8-3"><a href="#annotated-cell-8-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="annotated-cell-8-4"><a href="#annotated-cell-8-4" aria-hidden="true" tabindex="-1"></a>data <span class="ot">&lt;-</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-8" data-target-annotation="1">1</button><span id="annotated-cell-8-5" class="code-annotation-target"><a href="#annotated-cell-8-5" aria-hidden="true" tabindex="-1"></a>  penguins <span class="sc">|&gt;</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-8" data-target-annotation="2">2</button><span id="annotated-cell-8-6" class="code-annotation-target"><a href="#annotated-cell-8-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="annotated-cell-8-7"><a href="#annotated-cell-8-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">bill_ratio =</span> bill_depth_mm <span class="sc">/</span> bill_length_mm,</span>
-<span id="annotated-cell-8-8"><a href="#annotated-cell-8-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">bill_area  =</span> bill_depth_mm <span class="sc">*</span> bill_length_mm</span>
-<span id="annotated-cell-8-9"><a href="#annotated-cell-8-9" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="annotated-cell-8-10"><a href="#annotated-cell-8-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="annotated-cell-8-11"><a href="#annotated-cell-8-11" aria-hidden="true" tabindex="-1"></a>which_penguin <span class="ot">&lt;-</span> <span class="cf">function</span>(data, penguin) {</span>
-<span id="annotated-cell-8-12"><a href="#annotated-cell-8-12" aria-hidden="true" tabindex="-1"></a>  data <span class="sc">|&gt;</span> <span class="fu">filter</span>(species <span class="sc">==</span> penguin)</span>
-<span id="annotated-cell-8-13"><a href="#annotated-cell-8-13" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="annotated-cell-8-14"><a href="#annotated-cell-8-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="annotated-cell-8-15"><a href="#annotated-cell-8-15" aria-hidden="true" tabindex="-1"></a><span class="fu">which_penguin</span>(data, <span class="st">"Adelie"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-9"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-9-1"><a href="#annotated-cell-9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="annotated-cell-9-2"><a href="#annotated-cell-9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(palmerpenguins)</span>
+<span id="annotated-cell-9-3"><a href="#annotated-cell-9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-9-4"><a href="#annotated-cell-9-4" aria-hidden="true" tabindex="-1"></a>data <span class="ot">&lt;-</span></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-9" data-target-annotation="1">1</button><span id="annotated-cell-9-5" class="code-annotation-target"><a href="#annotated-cell-9-5" aria-hidden="true" tabindex="-1"></a>  penguins <span class="sc">|&gt;</span></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-9" data-target-annotation="2">2</button><span id="annotated-cell-9-6" class="code-annotation-target"><a href="#annotated-cell-9-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="annotated-cell-9-7"><a href="#annotated-cell-9-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">bill_ratio =</span> bill_depth_mm <span class="sc">/</span> bill_length_mm,</span>
+<span id="annotated-cell-9-8"><a href="#annotated-cell-9-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">bill_area  =</span> bill_depth_mm <span class="sc">*</span> bill_length_mm</span>
+<span id="annotated-cell-9-9"><a href="#annotated-cell-9-9" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="annotated-cell-9-10"><a href="#annotated-cell-9-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-9-11"><a href="#annotated-cell-9-11" aria-hidden="true" tabindex="-1"></a>which_penguin <span class="ot">&lt;-</span> <span class="cf">function</span>(data, penguin) {</span>
+<span id="annotated-cell-9-12"><a href="#annotated-cell-9-12" aria-hidden="true" tabindex="-1"></a>  data <span class="sc">|&gt;</span> <span class="fu">filter</span>(species <span class="sc">==</span> penguin)</span>
+<span id="annotated-cell-9-13"><a href="#annotated-cell-9-13" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="annotated-cell-9-14"><a href="#annotated-cell-9-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-9-15"><a href="#annotated-cell-9-15" aria-hidden="true" tabindex="-1"></a><span class="fu">which_penguin</span>(data, <span class="st">"Adelie"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-8" data-target-annotation="1">1</dt>
+<dt data-target-cell="annotated-cell-9" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-8" data-code-lines="5" data-code-annotation="1">Take <code>penguins</code>, and then,</span>
+<span data-code-cell="annotated-cell-9" data-code-lines="5" data-code-annotation="1">Take <code>penguins</code>, and then,</span>
 </dd>
-<dt data-target-cell="annotated-cell-8" data-target-annotation="2">2</dt>
+<dt data-target-cell="annotated-cell-9" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-8" data-code-lines="6,7,8,9" data-code-annotation="2">add new columns for the bill ratio and bill area.</span>
+<span data-code-cell="annotated-cell-9" data-code-lines="6,7,8,9" data-code-annotation="2">add new columns for the bill ratio and bill area.</span>
 </dd>
 </dl>
 </div>
@@ -620,14 +627,14 @@ Listing&nbsp;1: Placeholder caption of a code block.
 </section>
 <section id="long-line" class="level3">
 <h3 class="anchored" data-anchor-id="long-line">Long line</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>long_line <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"This line is too long for most screens, so it has to scroll sideways"</span>, <span class="st">"instead of making the whole page wider"</span>, <span class="st">"on a phone or on a computer"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" title="Placeholder hover text of a long line."><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>long_line <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"This line is too long for most screens, so it has to scroll sideways"</span>, <span class="st">"instead of making the whole page wider"</span>, <span class="st">"on a phone or on a computer"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 <section id="tabs" class="level2">
 <h2 class="anchored" data-anchor-id="tabs">Tabs</h2>
-<div class="tabset-margin-container"></div><div class="panel-tabset">
+<div class="tabset-margin-container"></div><div class="panel-tabset" title="Placeholder hover text of tabs.">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Python</a></li></ul>
-<div class="tab-content">
+<div class="tab-content" title="Placeholder hover text of tabs.">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -641,6 +648,7 @@ Listing&nbsp;1: Placeholder caption of a code block.
 <h2 class="anchored" data-anchor-id="callouts">Callouts</h2>
 <section id="note" class="level3">
 <h3 class="anchored" data-anchor-id="note">Note</h3>
+<div title="Placeholder hover text of a note.">
 <div id="nte-example" class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -654,9 +662,11 @@ Note&nbsp;1
 <p>Note that there are five types of callouts, including: <code>note</code>, <code>tip</code>, <code>warning</code>, <code>caution</code>, and <code>important</code>.</p>
 </div>
 </div>
+</div>
 <p><a href="#nte-example" class="quarto-xref">Note&nbsp;1</a> is a cross-reference to a note.</p>
 <section id="tip" class="level4">
 <h4 class="anchored" data-anchor-id="tip">Tip</h4>
+<div title="Placeholder hover text of a tip.">
 <div id="tip-example" class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -670,9 +680,11 @@ Tip&nbsp;1: Title
 <p>This callout has a title.</p>
 </div>
 </div>
+</div>
 <p><a href="#tip-example" class="quarto-xref">Tip&nbsp;1</a> is a cross-reference to a tip.</p>
 <section id="warning" class="level5">
 <h5 class="anchored" data-anchor-id="warning">Warning</h5>
+<div title="Placeholder hover text of a warning.">
 <div id="wrn-example" class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -689,9 +701,11 @@ Warning&nbsp;1: Do not open!
 </div>
 </div>
 </div>
+</div>
 <p><a href="#wrn-example" class="quarto-xref">Warning&nbsp;1</a> is a cross-reference to a warning.</p>
 <section id="caution" class="level6">
 <h6 class="anchored" data-anchor-id="caution">Caution</h6>
+<div title="Placeholder hover text of a caution.">
 <div id="cau-example" class="callout callout-style-default callout-caution callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -705,6 +719,7 @@ Caution&nbsp;1
 <p>Note that there are five types of callouts, including: <code>note</code>, <code>tip</code>, <code>warning</code>, <code>caution</code>, and <code>important</code>.</p>
 </div>
 </div>
+</div>
 <p><a href="#cau-example" class="quarto-xref">Caution&nbsp;1</a> is a cross-reference to a caution.</p>
 </section>
 </section>
@@ -712,6 +727,7 @@ Caution&nbsp;1
 </section>
 <section id="important" class="level3">
 <h3 class="anchored" data-anchor-id="important">Important</h3>
+<div title="Placeholder hover text of an important callout.">
 <div id="imp-example" class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -725,19 +741,20 @@ Important&nbsp;1
 <p>Note that there are five types of callouts, including: <code>note</code>, <code>tip</code>, <code>warning</code>, <code>caution</code>, and <code>important</code>.</p>
 </div>
 </div>
+</div>
 <p><a href="#imp-example" class="quarto-xref">Important&nbsp;1</a> is a cross-reference to an important callout.</p>
 </section>
 </section>
 <section id="lists" class="level2">
 <h2 class="anchored" data-anchor-id="lists">Lists</h2>
-<div>
+<div title="Placeholder hover text of a list.">
 <ul>
 <li>One;</li>
 <li>Two;</li>
 <li>Three!</li>
 </ul>
 </div>
-<div>
+<div title="Placeholder hover text of a list of tasks.">
 <ul class="task-list">
 <li><label><input type="checkbox" checked="">This is checked.</label></li>
 <li><label><input type="checkbox">This is not.</label></li>
@@ -748,7 +765,7 @@ Important&nbsp;1
 <h2 class="anchored" data-anchor-id="tables">Tables</h2>
 <section id="markdown" class="level3">
 <h3 class="anchored" data-anchor-id="markdown">Markdown</h3>
-<div id="tbl-markdown" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="tbl-markdown" class="quarto-float quarto-figure quarto-figure-center anchored" title="Placeholder hover text of a table.">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-markdown-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;1: Placeholder caption of a Markdown table.
@@ -782,8 +799,8 @@ Table&nbsp;1: Placeholder caption of a Markdown table.
 </section>
 <section id="from-r-code" class="level3">
 <h3 class="anchored" data-anchor-id="from-r-code">From R code</h3>
-<div class="cell">
-<div id="tbl-penguins" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<div class="cell" title="Placeholder hover text of a table made with R.">
+<div id="tbl-penguins" class="cell quarto-float quarto-figure quarto-figure-center anchored" title="Placeholder hover text of a table made with R.">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-penguins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;2: Placeholder caption of a table made with R.
@@ -825,8 +842,8 @@ Table&nbsp;2: Placeholder caption of a table made with R.
 </section>
 <section id="wide" class="level3">
 <h3 class="anchored" data-anchor-id="wide">Wide</h3>
-<div class="cell">
-<div id="tbl-wide" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<div class="cell" title="Placeholder hover text of a wide table.">
+<div id="tbl-wide" class="cell quarto-float quarto-figure quarto-figure-center anchored" title="Placeholder hover text of a wide table.">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-wide-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;3: Placeholder caption of a wide table.
@@ -930,18 +947,56 @@ Table&nbsp;3: Placeholder caption of a wide table.
 </div>
 <p><a href="#tbl-wide" class="quarto-xref">Table&nbsp;3</a> is a cross-reference to a wide table.</p>
 </section>
+<section id="interactive" class="level3">
+<h3 class="anchored" data-anchor-id="interactive">Interactive</h3>
+<div class="cell" title="Placeholder hover text of an interactive table.">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(reactable)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>penguins[<span class="fu">c</span>(<span class="st">"species"</span>, <span class="st">"island"</span>, <span class="st">"bill_len"</span>, <span class="st">"body_mass"</span>, <span class="st">"year"</span>)] <span class="sc">|&gt;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">reactable</span>(</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">columns =</span> <span class="fu">list</span>(</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>      <span class="at">species =</span> <span class="fu">colDef</span>(<span class="at">name =</span> <span class="st">"Species"</span>),</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>      <span class="at">island =</span> <span class="fu">colDef</span>(<span class="at">name =</span> <span class="st">"Island"</span>),</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>      <span class="at">bill_len =</span> <span class="fu">colDef</span>(<span class="at">name =</span> <span class="st">"Bill length (mm)"</span>),</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>      <span class="at">body_mass =</span> <span class="fu">colDef</span>(<span class="at">name =</span> <span class="st">"Body mass (g)"</span>),</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>      <span class="at">year =</span> <span class="fu">colDef</span>(<span class="at">name =</span> <span class="st">"Year"</span>)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">defaultPageSize =</span> <span class="dv">5</span>,</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">searchable =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">striped =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">highlight =</span> <span class="cn">TRUE</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-reactable" class="cell quarto-float quarto-figure quarto-figure-center anchored" title="Placeholder hover text of an interactive table.">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-reactable-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4: Placeholder caption of an interactive table made with reactable.
+</figcaption>
+<div aria-describedby="tbl-reactable-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div class="reactable html-widget html-fill-item" id="htmlwidget-2d0550054b5f454cada7" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-2d0550054b5f454cada7">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"species":["Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Adelie","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Gentoo","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap","Chinstrap"],"island":["Torgersen","Torgersen","Torgersen","Torgersen","Torgersen","Torgersen","Torgersen","Torgersen","Torgersen","Torgersen","Torgersen","Torgersen","Torgersen","Torgersen","Torgersen","Torgersen","Torgersen","Torgersen","Torgersen","Torgersen","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Torgersen","Torgersen","Torgersen","Torgersen","Torgersen","Torgersen","Torgersen","Torgersen","Torgersen","Torgersen","Torgersen","Torgersen","Torgersen","Torgersen","Torgersen","Torgersen","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Torgersen","Torgersen","Torgersen","Torgersen","Torgersen","Torgersen","Torgersen","Torgersen","Torgersen","Torgersen","Torgersen","Torgersen","Torgersen","Torgersen","Torgersen","Torgersen","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Biscoe","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream","Dream"],"bill_len":[39.1,39.5,40.3,"NA",36.7,39.3,38.9,39.2,34.1,42,37.8,37.8,41.1,38.6,34.6,36.6,38.7,42.5,34.4,46,37.8,37.7,35.9,38.2,38.8,35.3,40.6,40.5,37.9,40.5,39.5,37.2,39.5,40.9,36.4,39.2,38.8,42.2,37.6,39.8,36.5,40.8,36,44.1,37,39.6,41.1,37.5,36,42.3,39.6,40.1,35,42,34.5,41.4,39,40.6,36.5,37.6,35.7,41.3,37.6,41.1,36.4,41.6,35.5,41.1,35.9,41.8,33.5,39.7,39.6,45.8,35.5,42.8,40.9,37.2,36.2,42.1,34.6,42.9,36.7,35.1,37.3,41.3,36.3,36.9,38.3,38.9,35.7,41.1,34,39.6,36.2,40.8,38.1,40.3,33.1,43.2,35,41,37.7,37.8,37.9,39.7,38.6,38.2,38.1,43.2,38.1,45.6,39.7,42.2,39.6,42.7,38.6,37.3,35.7,41.1,36.2,37.7,40.2,41.4,35.2,40.6,38.8,41.5,39,44.1,38.5,43.1,36.8,37.5,38.1,41.1,35.6,40.2,37,39.7,40.2,40.6,32.1,40.7,37.3,39,39.2,36.6,36,37.8,36,41.5,46.1,50,48.7,50,47.6,46.5,45.4,46.7,43.3,46.8,40.9,49,45.5,48.4,45.8,49.3,42,49.2,46.2,48.7,50.2,45.1,46.5,46.3,42.9,46.1,44.5,47.8,48.2,50,47.3,42.8,45.1,59.6,49.1,48.4,42.6,44.4,44,48.7,42.7,49.6,45.3,49.6,50.5,43.6,45.5,50.5,44.9,45.2,46.6,48.5,45.1,50.1,46.5,45,43.8,45.5,43.2,50.4,45.3,46.2,45.7,54.3,45.8,49.8,46.2,49.5,43.5,50.7,47.7,46.4,48.2,46.5,46.4,48.6,47.5,51.1,45.2,45.2,49.1,52.5,47.4,50,44.9,50.8,43.4,51.3,47.5,52.1,47.5,52.2,45.5,49.5,44.5,50.8,49.4,46.9,48.4,51.1,48.5,55.9,47.2,49.1,47.3,46.8,41.7,53.4,43.3,48.1,50.5,49.8,43.5,51.5,46.2,55.1,44.5,48.8,47.2,"NA",46.8,50.4,45.2,49.9,46.5,50,51.3,45.4,52.7,45.2,46.1,51.3,46,51.3,46.6,51.7,47,52,45.9,50.5,50.3,58,46.4,49.2,42.4,48.5,43.2,50.6,46.7,52,50.5,49.5,46.4,52.8,40.9,54.2,42.5,51,49.7,47.5,47.6,52,46.9,53.5,49,46.2,50.9,45.5,50.9,50.8,50.1,49,51.5,49.8,48.1,51.4,45.7,50.7,42.5,52.2,45.2,49.3,50.2,45.6,51.9,46.8,45.7,55.8,43.5,49.6,50.8,50.2],"body_mass":[3750,3800,3250,"NA",3450,3650,3625,4675,3475,4250,3300,3700,3200,3800,4400,3700,3450,4500,3325,4200,3400,3600,3800,3950,3800,3800,3550,3200,3150,3950,3250,3900,3300,3900,3325,4150,3950,3550,3300,4650,3150,3900,3100,4400,3000,4600,3425,2975,3450,4150,3500,4300,3450,4050,2900,3700,3550,3800,2850,3750,3150,4400,3600,4050,2850,3950,3350,4100,3050,4450,3600,3900,3550,4150,3700,4250,3700,3900,3550,4000,3200,4700,3800,4200,3350,3550,3800,3500,3950,3600,3550,4300,3400,4450,3300,4300,3700,4350,2900,4100,3725,4725,3075,4250,2925,3550,3750,3900,3175,4775,3825,4600,3200,4275,3900,4075,2900,3775,3350,3325,3150,3500,3450,3875,3050,4000,3275,4300,3050,4000,3325,3500,3500,4475,3425,3900,3175,3975,3400,4250,3400,3475,3050,3725,3000,3650,4250,3475,3450,3750,3700,4000,4500,5700,4450,5700,5400,4550,4800,5200,4400,5150,4650,5550,4650,5850,4200,5850,4150,6300,4800,5350,5700,5000,4400,5050,5000,5100,4100,5650,4600,5550,5250,4700,5050,6050,5150,5400,4950,5250,4350,5350,3950,5700,4300,4750,5550,4900,4200,5400,5100,5300,4850,5300,4400,5000,4900,5050,4300,5000,4450,5550,4200,5300,4400,5650,4700,5700,4650,5800,4700,5550,4750,5000,5100,5200,4700,5800,4600,6000,4750,5950,4625,5450,4725,5350,4750,5600,4600,5300,4875,5550,4950,5400,4750,5650,4850,5200,4925,4875,4625,5250,4850,5600,4975,5500,4725,5500,4700,5500,4575,5500,5000,5950,4650,5500,4375,5850,4875,6000,4925,"NA",4850,5750,5200,5400,3500,3900,3650,3525,3725,3950,3250,3750,4150,3700,3800,3775,3700,4050,3575,4050,3300,3700,3450,4400,3600,3400,2900,3800,3300,4150,3400,3800,3700,4550,3200,4300,3350,4100,3600,3900,3850,4800,2700,4500,3950,3650,3550,3500,3675,4450,3400,4300,3250,3675,3325,3950,3600,4050,3350,3450,3250,4050,3800,3525,3950,3650,3650,4000,3400,3775,4100,3775],"year":[2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2007,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2008,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009]},"columns":[{"id":"species","name":"Species","type":"factor"},{"id":"island","name":"Island","type":"factor"},{"id":"bill_len","name":"Bill length (mm)","type":"numeric"},{"id":"body_mass","name":"Body mass (g)","type":"numeric"},{"id":"year","name":"Year","type":"numeric"}],"searchable":true,"defaultPageSize":5,"highlight":true,"striped":true,"theme":{"color":"var(--site-ink)","backgroundColor":"transparent","borderColor":"var(--site-line)","stripedColor":"var(--site-stripe)","highlightColor":"var(--site-highlight)","inputStyle":{"color":"var(--site-ink)","backgroundColor":"var(--site-paper)","borderColor":"var(--site-line)"},"selectStyle":{"color":"var(--site-ink)","backgroundColor":"var(--site-paper)","borderColor":"var(--site-line)"},"paginationStyle":{"color":"var(--site-muted)"},"pageButtonHoverStyle":{"backgroundColor":"var(--site-highlight)"},"pageButtonActiveStyle":{"backgroundColor":"var(--site-highlight)"},"pageButtonCurrentStyle":{"color":"var(--site-red)"}},"dataKey":"6367f70ce802075bdfb84120ee9c8a5f"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><a href="#tbl-reactable" class="quarto-xref">Table&nbsp;4</a> is a cross-reference to an interactive table.</p>
+</section>
 </section>
 <section id="executed-code" class="level2">
 <h2 class="anchored" data-anchor-id="executed-code">Executed code</h2>
 <p>The code of this chunk is folded.</p>
-<div class="cell">
+<div class="cell" title="Placeholder hover text of a figure made with R.">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(penguins, <span class="fu">aes</span>(bill_len, bill_dep, <span class="at">colour =</span> species)) <span class="sc">+</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Bill length (mm)"</span>, <span class="at">y =</span> <span class="st">"Bill depth (mm)"</span>, <span class="at">colour =</span> <span class="st">"Species"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(penguins, <span class="fu">aes</span>(bill_len, bill_dep, <span class="at">colour =</span> species)) <span class="sc">+</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Bill length (mm)"</span>, <span class="at">y =</span> <span class="st">"Bill depth (mm)"</span>, <span class="at">colour =</span> <span class="st">"Species"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div id="fig-penguins" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Scatter chart of bill length against bill depth for three penguin species. Each species forms its own cluster, and within each one longer bills are also deeper.">
@@ -957,8 +1012,8 @@ Figure&nbsp;3: Placeholder caption of a figure made with R.
 </div>
 </div>
 <p><a href="#fig-penguins" class="quarto-xref">Figure&nbsp;3</a> is a cross-reference to a figure. This chunk shows text output:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(penguins<span class="sc">$</span>bill_len)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell" title="Placeholder hover text of a text output.">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(penguins<span class="sc">$</span>bill_len)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max.     NAs 
   32.10   39.23   44.45   43.92   48.50   59.60       2 </code></pre>
@@ -966,16 +1021,16 @@ Figure&nbsp;3: Placeholder caption of a figure made with R.
 </div>
 <section id="messages-warnings-and-errors" class="level3">
 <h3 class="anchored" data-anchor-id="messages-warnings-and-errors">Messages, warnings and errors</h3>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">message</span>(<span class="st">"Placeholder of a message."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell" title="Placeholder hover text of messages, warnings and errors.">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">message</span>(<span class="st">"Placeholder of a message."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Placeholder of a message.</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">warning</span>(<span class="st">"Placeholder of a warning."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">warning</span>(<span class="st">"Placeholder of a warning."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Warning: Placeholder of a warning.</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">stop</span>(<span class="st">"Placeholder of an error."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">stop</span>(<span class="st">"Placeholder of an error."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <pre><code>Error:
 ! Placeholder of an error.</code></pre>
@@ -984,6 +1039,7 @@ Figure&nbsp;3: Placeholder caption of a figure made with R.
 </section>
 <section id="figures-side-by-side" class="level3">
 <h3 class="anchored" data-anchor-id="figures-side-by-side">Figures side by side</h3>
+<div title="Placeholder hover text of two figures.">
 <div id="fig-sides" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-sides-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1019,6 +1075,7 @@ Figure&nbsp;4: Placeholder caption of two figures.
 </figcaption>
 </figure>
 </div>
+</div>
 <p><a href="#fig-sides" class="quarto-xref">Figure&nbsp;4</a> is a cross-reference to both figures, and <a href="#fig-sides-2" class="quarto-xref">Figure&nbsp;4 (b)</a> to one of them.</p>
 </section>
 <section id="interactive-chart" class="level3">
@@ -1026,23 +1083,23 @@ Figure&nbsp;4: Placeholder caption of two figures.
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(echarts4r)</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>Orange <span class="sc">|&gt;</span></span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transform</span>(<span class="at">Tree =</span> <span class="fu">paste</span>(<span class="st">"Tree"</span>, Tree)) <span class="sc">|&gt;</span></span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">group_by</span>(Tree) <span class="sc">|&gt;</span></span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">e_charts</span>(age) <span class="sc">|&gt;</span></span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">e_line</span>(circumference) <span class="sc">|&gt;</span></span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">e_title</span>(<span class="st">"Growth of orange trees"</span>, <span class="st">"Trunk circumference (mm)"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">e_axis_labels</span>(<span class="at">x =</span> <span class="st">"Age (days)"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">e_tooltip</span>(<span class="at">trigger =</span> <span class="st">"axis"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">e_aria</span>(<span class="at">enabled =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(echarts4r)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>Orange <span class="sc">|&gt;</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transform</span>(<span class="at">Tree =</span> <span class="fu">paste</span>(<span class="st">"Tree"</span>, Tree)) <span class="sc">|&gt;</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">group_by</span>(Tree) <span class="sc">|&gt;</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">e_charts</span>(age) <span class="sc">|&gt;</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">e_line</span>(circumference) <span class="sc">|&gt;</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">e_title</span>(<span class="st">"Growth of orange trees"</span>, <span class="st">"Trunk circumference (mm)"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">e_axis_labels</span>(<span class="at">x =</span> <span class="st">"Age (days)"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">e_tooltip</span>(<span class="at">trigger =</span> <span class="st">"axis"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">e_aria</span>(<span class="at">enabled =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div id="fig-orange" class="cell-output-display quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-orange-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="echarts4r html-widget html-fill-item" id="htmlwidget-6a69f8ce1d6692129744" style="width:100%;height:500px;"></div>
-<script type="application/json" data-for="htmlwidget-6a69f8ce1d6692129744">{"x":{"theme":"","tl":false,"draw":true,"renderer":"canvas","events":[],"buttons":[],"settings":{"crosstalk_key":null,"crosstalk_group":null},"opts":{"yAxis":[{"show":true,"name":""}],"xAxis":[{"type":"value","name":"Age (days)"}],"legend":{"data":["Tree 1","Tree 2","Tree 3","Tree 4","Tree 5"]},"series":[{"data":[{"value":[118,30]},{"value":[484,58]},{"value":[664,87]},{"value":[1004,115]},{"value":[1231,120]},{"value":[1372,142]},{"value":[1582,145]}],"yAxisIndex":0,"xAxisIndex":0,"name":"Tree 1","type":"line","coordinateSystem":"cartesian2d"},{"data":[{"value":[118,33]},{"value":[484,69]},{"value":[664,111]},{"value":[1004,156]},{"value":[1231,172]},{"value":[1372,203]},{"value":[1582,203]}],"yAxisIndex":0,"xAxisIndex":0,"name":"Tree 2","type":"line","coordinateSystem":"cartesian2d"},{"data":[{"value":[118,30]},{"value":[484,51]},{"value":[664,75]},{"value":[1004,108]},{"value":[1231,115]},{"value":[1372,139]},{"value":[1582,140]}],"yAxisIndex":0,"xAxisIndex":0,"name":"Tree 3","type":"line","coordinateSystem":"cartesian2d"},{"data":[{"value":[118,32]},{"value":[484,62]},{"value":[664,112]},{"value":[1004,167]},{"value":[1231,179]},{"value":[1372,209]},{"value":[1582,214]}],"yAxisIndex":0,"xAxisIndex":0,"name":"Tree 4","type":"line","coordinateSystem":"cartesian2d"},{"data":[{"value":[118,30]},{"value":[484,49]},{"value":[664,81]},{"value":[1004,125]},{"value":[1231,142]},{"value":[1372,174]},{"value":[1582,177]}],"yAxisIndex":0,"xAxisIndex":0,"name":"Tree 5","type":"line","coordinateSystem":"cartesian2d"}],"title":[{"text":"Growth of orange trees","subtext":"Trunk circumference (mm)"}],"tooltip":{"trigger":"axis"},"aria":{"enabled":true}},"dispose":true},"evals":[],"jsHooks":[]}</script>
+<div class="echarts4r html-widget html-fill-item" id="htmlwidget-cc58f01ad6d948439cfd" style="width:100%;height:500px;"></div>
+<script type="application/json" data-for="htmlwidget-cc58f01ad6d948439cfd">{"x":{"theme":"","tl":false,"draw":true,"renderer":"canvas","events":[],"buttons":[],"settings":{"crosstalk_key":null,"crosstalk_group":null},"opts":{"yAxis":[{"show":true,"name":""}],"xAxis":[{"type":"value","name":"Age (days)"}],"legend":{"data":["Tree 1","Tree 2","Tree 3","Tree 4","Tree 5"]},"series":[{"data":[{"value":[118,30]},{"value":[484,58]},{"value":[664,87]},{"value":[1004,115]},{"value":[1231,120]},{"value":[1372,142]},{"value":[1582,145]}],"yAxisIndex":0,"xAxisIndex":0,"name":"Tree 1","type":"line","coordinateSystem":"cartesian2d"},{"data":[{"value":[118,33]},{"value":[484,69]},{"value":[664,111]},{"value":[1004,156]},{"value":[1231,172]},{"value":[1372,203]},{"value":[1582,203]}],"yAxisIndex":0,"xAxisIndex":0,"name":"Tree 2","type":"line","coordinateSystem":"cartesian2d"},{"data":[{"value":[118,30]},{"value":[484,51]},{"value":[664,75]},{"value":[1004,108]},{"value":[1231,115]},{"value":[1372,139]},{"value":[1582,140]}],"yAxisIndex":0,"xAxisIndex":0,"name":"Tree 3","type":"line","coordinateSystem":"cartesian2d"},{"data":[{"value":[118,32]},{"value":[484,62]},{"value":[664,112]},{"value":[1004,167]},{"value":[1231,179]},{"value":[1372,209]},{"value":[1582,214]}],"yAxisIndex":0,"xAxisIndex":0,"name":"Tree 4","type":"line","coordinateSystem":"cartesian2d"},{"data":[{"value":[118,30]},{"value":[484,49]},{"value":[664,81]},{"value":[1004,125]},{"value":[1231,142]},{"value":[1372,174]},{"value":[1582,177]}],"yAxisIndex":0,"xAxisIndex":0,"name":"Tree 5","type":"line","coordinateSystem":"cartesian2d"}],"title":[{"text":"Growth of orange trees","subtext":"Trunk circumference (mm)"}],"tooltip":{"trigger":"axis"},"aria":{"enabled":true}},"dispose":true},"evals":[],"jsHooks":[]}</script>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-orange-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;5: Placeholder caption of an interactive chart made with echarts4r.
@@ -1063,6 +1120,7 @@ Figure&nbsp;5: Placeholder caption of an interactive chart made with echarts4r.
 <div>
 
 <pre class="mermaid mermaid-js" data-label="fig-diagram">flowchart LR
+  accTitle: Placeholder hover text of a diagram.
   accDescr: Flow chart. An idea becomes a draft. If the draft is ready, it is published. If not, it goes back to being a draft.
   A[Idea] --&gt; B(Draft)
   B --&gt; C{Ready?}
@@ -1082,91 +1140,81 @@ Figure&nbsp;6: Placeholder caption of a diagram.
 </section>
 <section id="equations" class="level2">
 <h2 class="anchored" data-anchor-id="equations">Equations</h2>
-<p>Inline: <span class="math inline">\(e^{i\pi} + 1 = 0\)</span>. On its own line:</p>
+<p>Inline: <span title="Placeholder hover text of an inline equation."><span class="math inline">\(e^{i\pi} + 1 = 0\)</span></span>. On its own line:</p>
+<div title="Placeholder hover text of an equation.">
 <p><span id="eq-mean"><span class="math display">\[
 \bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i
 \tag{1}\]</span></span></p>
+</div>
 <p><a href="#eq-mean" class="quarto-xref">Equation&nbsp;1</a> is a cross-reference to an equation.</p>
 </section>
 <section id="mathematical-statements" class="level2">
 <h2 class="anchored" data-anchor-id="mathematical-statements">Mathematical statements</h2>
-<div id="axm-example" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-axm figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-axm" id="axm-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Axiom&nbsp;1: Placeholder name
-</figcaption>
-<div aria-describedby="axm-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<p>Placeholder of an axiom, with <span class="math inline">\(a^2 + b^2 = c^2\)</span> in the text.</p>
-</div>
-</figure>
+<div id="axm-example" class="theorem axiom" title="Placeholder hover text of an axiom.">
+<p><span class="theorem-title"><strong>Axiom 1 (Placeholder name)</strong></span> Placeholder of an axiom, with <span class="math inline">\(a^2 + b^2 = c^2\)</span> in the text.</p>
 </div>
 <p><a href="#axm-example" class="quarto-xref">Axiom&nbsp;1</a> is a cross-reference to an axiom.</p>
-<div id="asm-example" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-asm figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-asm" id="asm-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Assumption&nbsp;1: Placeholder name
-</figcaption>
-<div aria-describedby="asm-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<p>Placeholder of an assumption, with <span class="math inline">\(a^2 + b^2 = c^2\)</span> in the text.</p>
-</div>
-</figure>
+<div id="asm-example" class="theorem assumption" title="Placeholder hover text of an assumption.">
+<p><span class="theorem-title"><strong>Assumption 1 (Placeholder name)</strong></span> Placeholder of an assumption, with <span class="math inline">\(a^2 + b^2 = c^2\)</span> in the text.</p>
 </div>
 <p><a href="#asm-example" class="quarto-xref">Assumption&nbsp;1</a> is a cross-reference to an assumption.</p>
-<div id="def-example" class="theorem definition">
+<div id="def-example" class="theorem definition" title="Placeholder hover text of a definition.">
 <p><span class="theorem-title"><strong>Definition 1 (Placeholder name)</strong></span> Placeholder of a definition, with <span class="math inline">\(a^2 + b^2 = c^2\)</span> in the text.</p>
 </div>
 <p><a href="#def-example" class="quarto-xref">Definition&nbsp;1</a> is a cross-reference to a definition.</p>
-<div id="thm-example" class="theorem">
+<div id="thm-example" class="theorem" title="Placeholder hover text of a theorem.">
 <p><span class="theorem-title"><strong>Theorem 1 (Placeholder name)</strong></span> Placeholder of a theorem, with <span class="math inline">\(a^2 + b^2 = c^2\)</span> in the text.</p>
 </div>
 <p><a href="#thm-example" class="quarto-xref">Theorem&nbsp;1</a> is a cross-reference to a theorem.</p>
-<div id="lem-example" class="theorem lemma">
+<div id="lem-example" class="theorem lemma" title="Placeholder hover text of a lemma.">
 <p><span class="theorem-title"><strong>Lemma 1 (Placeholder name)</strong></span> Placeholder of a lemma, with <span class="math inline">\(a^2 + b^2 = c^2\)</span> in the text.</p>
 </div>
 <p><a href="#lem-example" class="quarto-xref">Lemma&nbsp;1</a> is a cross-reference to a lemma.</p>
-<div id="cor-example" class="theorem corollary">
+<div id="cor-example" class="theorem corollary" title="Placeholder hover text of a corollary.">
 <p><span class="theorem-title"><strong>Corollary 1 (Placeholder name)</strong></span> Placeholder of a corollary, with <span class="math inline">\(a^2 + b^2 = c^2\)</span> in the text.</p>
 </div>
 <p><a href="#cor-example" class="quarto-xref">Corollary&nbsp;1</a> is a cross-reference to a corollary.</p>
-<div id="prp-example" class="theorem proposition">
+<div id="prp-example" class="theorem proposition" title="Placeholder hover text of a proposition.">
 <p><span class="theorem-title"><strong>Proposition 1 (Placeholder name)</strong></span> Placeholder of a proposition, with <span class="math inline">\(a^2 + b^2 = c^2\)</span> in the text.</p>
 </div>
 <p><a href="#prp-example" class="quarto-xref">Proposition&nbsp;1</a> is a cross-reference to a proposition.</p>
-<div id="cnj-example" class="theorem conjecture">
+<div id="cnj-example" class="theorem conjecture" title="Placeholder hover text of a conjecture.">
 <p><span class="theorem-title"><strong>Conjecture 1 (Placeholder name)</strong></span> Placeholder of a conjecture, with <span class="math inline">\(a^2 + b^2 = c^2\)</span> in the text.</p>
 </div>
 <p><a href="#cnj-example" class="quarto-xref">Conjecture&nbsp;1</a> is a cross-reference to a conjecture.</p>
-<div id="exm-example" class="theorem example">
+<div id="exm-example" class="theorem example" title="Placeholder hover text of an example.">
 <p><span class="theorem-title"><strong>Example 1 (Placeholder name)</strong></span> Placeholder of an example, with <span class="math inline">\(a^2 + b^2 = c^2\)</span> in the text.</p>
 </div>
 <p><a href="#exm-example" class="quarto-xref">Example&nbsp;1</a> is a cross-reference to an example.</p>
-<div id="exr-example" class="theorem exercise">
+<div id="exr-example" class="theorem exercise" title="Placeholder hover text of an exercise.">
 <p><span class="theorem-title"><strong>Exercise 1 (Placeholder name)</strong></span> Placeholder of an exercise, with <span class="math inline">\(a^2 + b^2 = c^2\)</span> in the text.</p>
 </div>
 <p><a href="#exr-example" class="quarto-xref">Exercise&nbsp;1</a> is a cross-reference to an exercise.</p>
-<div id="alg-example" class="theorem algorithm">
+<div id="alg-example" class="theorem algorithm" title="Placeholder hover text of an algorithm.">
 <p><span class="theorem-title"><strong>Algorithm 1 (Placeholder name)</strong></span> Placeholder of an algorithm, with <span class="math inline">\(a^2 + b^2 = c^2\)</span> in the text.</p>
 </div>
 <p><a href="#alg-example" class="quarto-xref">Algorithm&nbsp;1</a> is a cross-reference to an algorithm.</p>
-<div id="prf-example" class="proof">
+<div id="prf-example" class="proof" title="Placeholder hover text of a proof.">
 <p><span class="proof-title"><em>Proof 1</em> (Placeholder name). </span>Placeholder of a proof, with <span class="math inline">\(a^2 + b^2 = c^2\)</span> in the text.</p>
 </div>
 <p><a href="#prf-example" class="quarto-xref">Proof&nbsp;1</a> is a cross-reference to a proof.</p>
-<div id="rem-example" class="proof remark">
+<div id="rem-example" class="proof remark" title="Placeholder hover text of a remark.">
 <p><span class="proof-title"><em>Remark 1</em> (Placeholder name). </span>Placeholder of a remark, with <span class="math inline">\(a^2 + b^2 = c^2\)</span> in the text.</p>
 </div>
 <p><a href="#rem-example" class="quarto-xref">Remark&nbsp;1</a> is a cross-reference to a remark.</p>
-<div id="sol-example" class="proof solution">
+<div id="sol-example" class="proof solution" title="Placeholder hover text of a solution.">
 <p><span class="proof-title"><em>Solution 1</em> (Placeholder name). </span>Placeholder of a solution, with <span class="math inline">\(a^2 + b^2 = c^2\)</span> in the text.</p>
 </div>
 <p><a href="#sol-example" class="quarto-xref">Solution&nbsp;1</a> is a cross-reference to a solution.</p>
 </section>
 <section id="quotes" class="level2">
 <h2 class="anchored" data-anchor-id="quotes">Quotes</h2>
+<div title="Placeholder hover text of a simple quote.">
 <blockquote class="blockquote">
 <p>Placeholder of a simple block quote. It has a second sentence, to be longer than one line on most screens.</p>
 </blockquote>
-<div id="quo-example" class="quarto-float quarto-figure quarto-figure-center anchored">
+</div>
+<div id="quo-example" class="quarto-float quarto-figure quarto-figure-center anchored" title="Placeholder hover text of a quote.">
 <figure class="quarto-float quarto-float-quo figure">
 <div aria-describedby="quo-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <blockquote class="blockquote">
@@ -1186,7 +1234,7 @@ Quote&nbsp;1: Placeholder caption of a quote.
 </section>
 <section id="videos" class="level2">
 <h2 class="anchored" data-anchor-id="videos">Videos</h2>
-<div id="vid-example" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="vid-example" class="quarto-float quarto-figure quarto-figure-center anchored" title="Placeholder hover text of a video.">
 <figure class="quarto-float quarto-float-vid figure">
 <div aria-describedby="vid-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/mniKDlDNJnI" title="Placeholder video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
@@ -1201,16 +1249,16 @@ Video&nbsp;1: Placeholder caption of a video.
 <section id="margin-content" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="margin-content">Margin content</h2>
 
-<div class="no-row-height column-margin column-container"><div class="">
+<div class="no-row-height column-margin column-container"><div class="" title="Placeholder hover text of margin content.">
 <p>Placeholder text in the margin.</p>
-</div></div><div class="page-columns page-full"><p>The text on the side is margin content. </p><div class="no-row-height column-margin column-container"><span class="margin-aside">This is an aside.</span></div></div>
+</div></div><div class="page-columns page-full"><p>The text on the side is margin content. </p><div class="no-row-height column-margin column-container"><span class="margin-aside" title="Placeholder hover text of an aside.">This is an aside.</span></div></div>
 </section>
 <section id="embedded-files" class="level2">
 <h2 class="anchored" data-anchor-id="embedded-files">Embedded files</h2>
 <p>These examples use the <code>embedio</code> extension.</p>
 <section id="audio" class="level3">
 <h3 class="anchored" data-anchor-id="audio">Audio</h3>
-<div id="aud-example" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="aud-example" class="quarto-float quarto-figure quarto-figure-center anchored" title="Placeholder hover text of a sound.">
 <figure class="quarto-float quarto-float-aud figure">
 <div aria-describedby="aud-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <figure class="figure"><p><a href="audio.mp3"> Download audio file</a></p><br><audio controls="" src="audio.mp3">Your browser does not support the audio tag.</audio></figure>
@@ -1224,7 +1272,7 @@ Audio&nbsp;1: Placeholder caption of a sound.
 </section>
 <section id="pdf" class="level3">
 <h3 class="anchored" data-anchor-id="pdf">PDF</h3>
-<div id="doc-example" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="doc-example" class="quarto-float quarto-figure quarto-figure-center anchored" title="Placeholder hover text of a document.">
 <figure class="quarto-float quarto-float-doc figure">
 <div aria-describedby="doc-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
   <p><a href="../../resources/cv/leonardo-kamogawa-cv-data-scientist.pdf" target="_blank">Download PDF File</a></p>
@@ -1242,7 +1290,7 @@ Document&nbsp;1: Placeholder caption of a document.
 </section>
 <section id="website" class="level3">
 <h3 class="anchored" data-anchor-id="website">Website</h3>
-<div id="web-example" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="web-example" class="quarto-float quarto-figure quarto-figure-center anchored" title="Placeholder hover text of a website.">
 <figure class="quarto-float quarto-float-web figure">
 <div aria-describedby="web-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
     <p><a href="https://hyperpyrus.lkamogawa.com/" target="_blank">View webpage in full screen</a></p>
@@ -1389,6 +1437,13 @@ Wickham, Hadley. 2016. <em><span class="nocase">ggplot2</span>: Elegant Graphics
 (() => {
   const plots = [...document.querySelectorAll('img[src*="/figure-html/"][src$="-light.png"]')];
   if (!plots.length) return; // no ggplot2 plots on this page
+
+  // Hover text: the `title` of the chunk, or else the caption, which Quarto
+  // puts in the link of the enlarged picture
+  plots.forEach((img) => {
+    const text = img.closest("a.lightbox")?.parentElement.closest("[title]")?.title;
+    if (text) img.title = text;
+  });
 
   let shown = "light";
   const update = () => {

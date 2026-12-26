@@ -25,6 +25,27 @@ local({
       }
     })
 
+    # reactable tables: these CSS colours change with the theme of the page
+    setHook(packageEvent("reactable", "onLoad"), function(...) {
+      field <- list(
+        color = "var(--site-ink)", backgroundColor = "var(--site-paper)",
+        borderColor = "var(--site-line)"
+      )
+      options(reactable.theme = reactable::reactableTheme(
+        color = "var(--site-ink)",
+        backgroundColor = "transparent",
+        borderColor = "var(--site-line)",
+        stripedColor = "var(--site-stripe)",
+        highlightColor = "var(--site-highlight)",
+        inputStyle = field,
+        selectStyle = field,
+        paginationStyle = list(color = "var(--site-muted)"),
+        pageButtonHoverStyle = list(backgroundColor = "var(--site-highlight)"),
+        pageButtonActiveStyle = list(backgroundColor = "var(--site-highlight)"),
+        pageButtonCurrentStyle = list(color = "var(--site-red)")
+      ))
+    })
+
     setHook(packageEvent("knitr", "onLoad"), function(...) {
       # Base R plots, in posts
       knitr::opts_chunk$set(dev.args = list(bg = palette$paper))

@@ -113,14 +113,6 @@ format:
         - kind: float
           reference-prefix: Website
           key: web
-        - kind: float
-          reference-prefix: Axiom
-          key: axm
-          caption-location: top
-        - kind: float
-          reference-prefix: Assumption
-          key: asm
-          caption-location: top
 
     comments: 
       giscus:

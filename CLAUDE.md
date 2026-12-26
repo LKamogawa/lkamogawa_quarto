@@ -38,12 +38,13 @@ Leonardo Kamogawa's personal website and blog, https://lkamogawa.com, made with 
 | How both themes use them | `resources/styles/styles.scss` |
 | Code highlighting, dark theme (light: Quarto's `arrow`) | `resources/styles/flexoki-dark.theme` |
 | Home page only | `resources/styles/homepage.css` |
-| Activates `renv`; draws R plots with the site's colours | `.Rprofile` |
+| Activates `renv`; draws R plots and `reactable` tables with the site's colours | `.Rprofile` |
 | Switches ggplot2 plots between light and dark | `resources/js/r-plots.html` |
 | Look of `echarts4r` charts | `resources/js/echarts-theme.html` |
 | Defaults for posts | `blog/_metadata.yml` |
 | Cheat sheet, to test styles and as a reference for posts | `blog/cheat-sheet/` |
 | Writes `date-modified` in changed posts, before a full render | `resources/scripts/modified-dates.ts` |
+| Axiom and Assumption, which Quarto doesn't have | `resources/lua/math-types.lua` |
 | Reading time of posts, and the title block that shows it | `resources/lua/reading-time.lua`, `resources/templates/title-metadata.html` |
 | Logo and favicon | `resources/img/kamogawa_hanko.svg` |
 | Business card (2080 px wide) and social preview (1200 px) | `resources/img/business-card.png`, `social-preview.png`. Export both when the card changes. 4096 px original: `git show 15d292d:resources/img/opengraph.png` |
@@ -58,6 +59,7 @@ Leonardo Kamogawa's personal website and blog, https://lkamogawa.com, made with 
 - The light colours are Leonardo's design choice, based on Flexoki: don't change them unless asked. The dark ones (`dark-<name>`) are official Flexoki values. The Home background is an SVG, once per theme, with colours typed by hand.
 - Don't set `primary` in `_brand.yml` without checking: Quarto's blue elements depend on it.
 - ggplot2 plots: `.Rprofile` draws each one twice, `<name>-light.png` and `<name>-dark.png`. The page has only the light one, so numbers, captions and feeds stay normal, and `r-plots.html` swaps the file. Don't use Quarto's `renderings` option: it breaks cross-references to labelled plots. It needs ggplot2 4.0 or later, and `png` for the image widths. Data series keep ggplot2's colours. Only the light version for base R plots, `print(plot)` and formats other than PNG.
+- `reactable` is the package for interactive tables. `.Rprofile` sets its default theme with `var(--site-<name>)` colours, so it follows the light/dark switch. A table with its own `theme` loses it.
 - `echarts4r` is the package for charts. `echarts-theme.html`, included in every post, gives them the site's fonts and the `chart-<n>` and `dark-chart-<n>` colours, and follows the light/dark switch. Charts with their own `e_theme()` keep it. It also puts a picture of the chart in the hover cards of cross-references, which can't copy a canvas. The order of the colours was checked for colour-blind readers: check it again if one changes.
 - Fonts: Cooper Hewitt for headings and interface (weights 100, normal and bold only; `h6` uses 100), Charter for text, mononoki for code.
 - `$code-annotation-higlight-bg` and `-color` are Quarto's own spelling.
@@ -78,7 +80,8 @@ Leonardo Kamogawa's personal website and blog, https://lkamogawa.com, made with 
 
 - One folder each: `blog/<name>/index.qmd`. Drafts by default; `draft: false` publishes. Drafts are `unlinked`, by Leonardo's choice: not listed, but reachable by URL. That includes the cheat sheet.
 - Mermaid diagrams: `fig-alt` doesn't reach screen readers. Write the alt text in the diagram, as `accDescr: ...`. They load only in pages that have one.
-- Custom cross-references (`_quarto.yml`): `vid` (Video), `aud` (Audio), `quo` (Quote), `doc` (Document), `web` (Website), `axm` (Axiom) and `asm` (Assumption). In these the name or caption is the last paragraph. The other maths types are Quarto's own, with the name as a `##` heading. Citations use Quarto's default style, Chicago author-date. A post with citations has its own `references.bib` in its folder. To label a code block with annotations, put the block, its notes and the caption in a `#lst-` div: a label on the block itself removes the annotations.
+- Custom cross-references (`_quarto.yml`): `vid` (Video), `aud` (Audio), `quo` (Quote), `doc` (Document), and `web` (Website), with the caption as the last paragraph. Maths types are Quarto's own, with the name as a `##` heading, except `axm` (Axiom) and `asm` (Assumption): `math-types.lua` adds them with the same look, because Quarto's custom types only look like figures. They work inside one page only. Citations use Quarto's default style, Chicago author-date. A post with citations has its own `references.bib` in its folder. To label a code block with annotations, put the block, its notes and the caption in a `#lst-` div: a label on the block itself removes the annotations.
+- Hover texts are `title` attributes: `![](file.png "Text")`, `{title="Text"}` on divs, spans and code, `#| title:` in R chunks, `accTitle:` in Mermaid diagrams. Callouts, equations and figures side by side need a div around them. They're extras: they don't show on phones, so never put needed information there.
 - `date-modified` isn't a commit hook because `_site/` is rendered before the commit. For technical changes to posts, render with `KEEP_DATES=1`.
 - `title-metadata.html` is a copy of Quarto's file with the reading time added: compare it with the new one after a Quarto update.
 - Giscus comments are on by default. Other pages turn off `comments` and `repo-actions`.

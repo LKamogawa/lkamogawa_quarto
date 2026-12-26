@@ -53,9 +53,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-020a2c33e68d96295cc1646531f34e3a.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-04dcba793ded371e1afb96964289cca8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-8ca05f6b8403824b57f2076e3503054c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-04dcba793ded371e1afb96964289cca8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-d0ec8f038b706b465bce7a342dbc462d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-002934a24da28f07a3b00f4d3ead7722.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-d0ec8f038b706b465bce7a342dbc462d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -572,6 +572,13 @@ window.Quarto = {
 (() => {
   const plots = [...document.querySelectorAll('img[src*="/figure-html/"][src$="-light.png"]')];
   if (!plots.length) return; // no ggplot2 plots on this page
+
+  // Hover text: the `title` of the chunk, or else the caption, which Quarto
+  // puts in the link of the enlarged picture
+  plots.forEach((img) => {
+    const text = img.closest("a.lightbox")?.parentElement.closest("[title]")?.title;
+    if (text) img.title = text;
+  });
 
   let shown = "light";
   const update = () => {

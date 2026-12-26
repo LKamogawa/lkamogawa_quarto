@@ -5,6 +5,13 @@
   const plots = [...document.querySelectorAll('img[src*="/figure-html/"][src$="-light.png"]')];
   if (!plots.length) return; // no ggplot2 plots on this page
 
+  // Hover text: the `title` of the chunk, or else the caption, which Quarto
+  // puts in the link of the enlarged picture
+  plots.forEach((img) => {
+    const text = img.closest("a.lightbox")?.parentElement.closest("[title]")?.title;
+    if (text) img.title = text;
+  });
+
   let shown = "light";
   const update = () => {
     const theme = document.body.classList.contains("quarto-dark") ? "dark" : "light";

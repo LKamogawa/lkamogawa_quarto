@@ -66,6 +66,10 @@ $callout-color-caution: if($dark-mode, $brand-dark-yellow, null);
   --site-red: #{$red};
   --site-paper: #{$paper};
   --site-ink: #{$text};
+  --site-line: #{if($dark-mode, $brand-dark-line, $brand-sand)};
+  --site-muted: #{if($dark-mode, $brand-dark-muted, $brand-muted)};
+  --site-stripe: #{rgba($text, 0.05)};
+  --site-highlight: #{rgba($text, 0.1)};
   --site-button: #{if($dark-mode, $brand-dark-button, $brand-paper)};
   --site-button-hover: #{if($dark-mode, $brand-dark-sand, $brand-sand)};
 }
@@ -191,19 +195,20 @@ figure.quarto-float-quo blockquote {
   text-align: left;
 }
 
-// Axioms and assumptions: on one line and in bold, like Quarto's theorems
-figure:is(.quarto-float-axm, .quarto-float-asm) {
-  text-align: left;
-
-  figcaption {
-    display: inline;
-    color: inherit;
-    font-size: inherit;
-    font-weight: bold;
+// reactable tables: Charter is cut at the bottom in the header, with the
+// "normal" line height of the package, and in the fields
+.reactable.html-widget {
+  .rt-thead .rt-th {
+    line-height: $line-height-base;
   }
 
-  > div,
-  > div > p:first-child {
-    display: inline;
+  input,
+  select {
+    font-family: $font-family-sans-serif;
   }
+}
+
+// Captions: all centred, as Quarto does with the ones of tables
+figcaption {
+  text-align: center !important;
 }

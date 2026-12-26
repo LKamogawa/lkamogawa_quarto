@@ -51,6 +51,8 @@ Create `blog/<name>/index.qmd`. It's a draft until I add `draft: false` at the t
 
 To cite sources, I put a `references.bib` in the folder of the post, add `bibliography: references.bib` at the top, and write `[@key]` in the text. The cheat sheet (`blog/cheat-sheet/`) has examples of this and of everything else a post can use.
 
+Almost every element can have a hover text, for example `![Caption](file.png "Hover text")`. It doesn't show on phones, so I only use it for extras.
+
 Next to the author, a post shows its dates and its reading time:
 
 - `date` is the publication date. I set it by hand.
@@ -60,6 +62,8 @@ Next to the author, a post shows its dates and its reading time:
 ### Charts
 
 I use `echarts4r`. Charts get the colours and fonts of the site by themselves, in both themes. There's an example in the cheat sheet. Add `e_aria(enabled = TRUE)` to describe the chart to screen readers.
+
+For interactive tables, I use `reactable`. They get the colours of the site in both themes too.
 
 `ggplot2` plots are drawn twice, for the light and the dark theme, and follow the switch too. To change their look, add `theme(...)`. A complete theme, such as `theme_minimal()`, replaces the colours of the site, so the plot stays white in both. Base R plots are always light.
 
