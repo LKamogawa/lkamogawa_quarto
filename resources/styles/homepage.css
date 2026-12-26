@@ -40,9 +40,11 @@ footer. The space above and below is equal, with room for the pattern credit */
   padding: 3px;
 }
 
-/* The darker red of the light theme's hover is unreadable on this label */
+/* The softer red of the dark theme, in both themes: the light theme's red is
+hard to read on this label */
+.bg-link a,
 .bg-link a:hover {
-  color: var(--site-red) !important;
+  color: var(--brand-dark-red) !important;
 }
 
 .quarto-grid-item {
