@@ -1,11 +1,14 @@
 /*-- scss:defaults --*/
 
-// Colors: defined in _brand.yml
-$red: $brand-red;
-$outer: $brand-teal;
-$inner: $brand-cyan;
-$paper: $brand-paper;
-$text: $brand-ink;
+// Colors: defined in _brand.yml. Quarto compiles this file twice, once for the
+// light theme and once for the dark one
+$dark-mode: lightness($background) < 50%;
+
+$red: if($dark-mode, $brand-dark-red, $brand-red);
+$outer: if($dark-mode, $brand-dark-teal, $brand-teal);
+$paper: if($dark-mode, $brand-dark-paper, $brand-paper);
+$text: if($dark-mode, $brand-dark-ink, $brand-ink);
+$border-color: if($dark-mode, $brand-dark-line, #dee2e6);
 
 // Fonts: the files are listed in _brand.yml
 $font-family-sans-serif: "CooperHewitt", sans-serif !default;
@@ -16,29 +19,66 @@ $font-size-base: 1.1rem !default;
 // Page colors
 $navbar-bg: $paper;
 $footer-bg: $paper;
-$input-bg: $paper;
-$popover-bg: lighten($paper, 55%);
+$input-bg: if($dark-mode, $brand-dark-code, $paper);
+$popover-bg: if($dark-mode, $brand-dark-code, white);
 
 $body-bg: $paper;
 $body-color: $text;
 
 // Links
 $link-color: $red;
-$link-hover-color: darken($link-color, 15%);
+$link-hover-color: if($dark-mode, $brand-dark-red-hover, darken($link-color, 15%));
 $link-decoration: none;
 $link-hover-decoration: underline;
 
 // Code
-$code-bg: lighten($inner, 55%);
-$code-color: darken($outer, 10%);
+$code-bg: if($dark-mode, $brand-dark-code, lighten($brand-cyan, 55%));
+$code-color: if($dark-mode, $outer, darken($outer, 10%));
 $code-block-bg: $code-bg;
 $code-block-border-left: $outer;
 $code-block-border-left-size: 4px;
-$code-annotation-higlight-bg: lighten($red, 50%);
+$code-annotation-higlight-bg: if($dark-mode, $brand-dark-sand, lighten($red, 50%));
 $code-annotation-higlight-color: $code-block-border-left;
 $btn-code-copy-color-active: $red;
 
+// Dark theme only: "null" keeps Quarto's own value in the light one
+$input-group-addon-bg: if($dark-mode, $brand-dark-button, null);
+$form-select-indicator-color: if($dark-mode, $brand-dark-ink, null);
+$blockquote-border-color: if($dark-mode, $brand-dark-line, null);
+$toc-inactive-border: if($dark-mode, $brand-dark-line, null);
+$callout-color-note: if($dark-mode, $brand-dark-blue, null);
+$callout-color-tip: if($dark-mode, $brand-dark-green, null);
+$callout-color-warning: if($dark-mode, $brand-dark-orange, null);
+$callout-color-caution: if($dark-mode, $brand-dark-yellow, null);
+
 /*-- scss:rules --*/
+
+// The picked colours, for CSS files
+:root {
+  --site-red: #{$red};
+  --site-paper: #{$paper};
+  --site-ink: #{$text};
+  --site-button: #{if($dark-mode, $brand-dark-button, $brand-paper)};
+  --site-button-hover: #{if($dark-mode, $brand-dark-sand, $brand-sand)};
+}
+
+// Dark theme: things made for a light page
+@if $dark-mode {
+  // Black licence icons
+  img[src*="creativecommons.org"] {
+    filter: invert(1);
+  }
+
+  // Embedded webpages without a background of their own (not videos, comments)
+  iframe:not(.giscus-frame, .quarto-video iframe) {
+    background-color: $brand-paper;
+  }
+
+  // "Code" label of folded code
+  details > summary {
+    color: $brand-dark-muted;
+  }
+}
 
 // (Sub)Titles and (sub)sections
 h1.title {

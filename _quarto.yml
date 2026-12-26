@@ -1,8 +1,7 @@
 project:
   type: website
   output-dir: _site
-  brand:
-    light: _brand.yml # without "light", Quarto adds a dark mode too
+  brand: _brand.yml
   preview:
     port: 4815
 
@@ -75,7 +74,13 @@ website:
 
 format:
   html:
-    theme: [cosmo, resources/styles/styles.scss, brand] # brand last, so styles.scss can use its colours
+    theme: # brand last, so styles.scss can use its colours
+      light: [cosmo, resources/styles/styles.scss, brand]
+      dark: [cosmo, resources/styles/styles.scss, brand]
+    highlight-style:
+      light: arrow
+      dark: resources/styles/flexoki-dark.theme
+    respect-user-color-scheme: true # start in dark mode if the visitor's device uses it
     toc: true
     toc-location: left
     smooth-scroll: true

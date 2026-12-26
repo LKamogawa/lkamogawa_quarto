@@ -1,18 +1,39 @@
 # The look of the website: colours and fonts, defined only here.
-# styles.scss uses them as $brand-<name>, CSS files as var(--brand-<name>),
-# and R plots through .Rprofile.
+# styles.scss reads them as $brand-<name> and picks the light or the dark ones.
+# CSS files use the picked ones, as var(--site-<name>). R plots use the light
+# ones, through .Rprofile.
 
 color:
   # Based on Flexoki (https://stephango.com/flexoki)
   palette:
-    red: "#e60033"        # titles and links
-    teal: "#0f766e"       # code, home background
-    cyan: "#06b6d4"       # code background, home background
-    paper: "#fffcf0"      # page, navbar and footer background
-    paper-dark: "#e6e4d9" # home buttons on hover
-    ink: "#100f0f"        # text
-  foreground: ink
-  background: paper
+    # Light theme
+    red: "#e60033"         # titles and links
+    teal: "#0f766e"        # code, home background
+    cyan: "#06b6d4"        # code background, home background
+    paper: "#fffcf0"       # page, navbar, footer, home buttons (Flexoki paper)
+    sand: "#e6e4d9"        # home buttons on hover (base-100)
+    ink: "#100f0f"         # text (black)
+    # Dark theme
+    dark-red: "#e8705f"    # titles and links (red-300)
+    dark-red-hover: "#f89a8a" # links on hover (red-200)
+    dark-teal: "#5abdac"   # code (cyan-300)
+    dark-paper: "#100f0f"  # page, navbar and footer (black)
+    dark-code: "#1c1b1a"   # code background, popups, inputs (base-950)
+    dark-button: "#282726" # home buttons (base-900)
+    dark-sand: "#343331"   # home buttons on hover (base-850)
+    dark-line: "#403e3c"   # borders (base-800)
+    dark-ink: "#cecdc3"    # text (base-200)
+    dark-muted: "#878580"  # secondary text (base-500)
+    dark-blue: "#4385be"   # note callouts (blue-400)
+    dark-green: "#879a39"  # tip callouts (green-400)
+    dark-orange: "#da702c" # warning callouts (orange-400)
+    dark-yellow: "#d0a215" # caution callouts (yellow-400)
+  foreground:
+    light: ink
+    dark: dark-ink
+  background:
+    light: paper
+    dark: dark-paper
 
 typography:
   fonts:

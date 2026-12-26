@@ -25,7 +25,8 @@ Leonardo Kamogawa's personal website and professional blog, https://lkamogawa.co
 | Site settings, navbar, footer, default page options | `_quarto.yml` |
 | Reusable values, used with `{{< var name >}}` in page text (doesn't work in YAML links) | `_variables.yml` |
 | Colours and font files, the only place to define them | `_brand.yml` |
-| How the theme uses them: page, code, titles, links | `resources/styles/styles.scss` |
+| How the light and dark themes use them: page, code, titles, links | `resources/styles/styles.scss` |
+| Code highlighting in the dark theme (the light one is Quarto's `arrow`) | `resources/styles/flexoki-dark.theme` |
 | Colours of R plots, read from `_brand.yml` | `.Rprofile` |
 | Home page only: background, card, buttons | `resources/styles/homepage.css` |
 | Defaults for every post | `blog/_metadata.yml` |
@@ -38,11 +39,13 @@ Leonardo Kamogawa's personal website and professional blog, https://lkamogawa.co
 
 ### Theme
 
-- Built on Quarto's `cosmo`, light mode only. In `_quarto.yml`, keep `brand` last in `theme` (so `styles.scss` can use `$brand-<name>`) and `light:` under `project: brand` (without it, Quarto adds a dark mode).
-- In `styles.scss`, variables go in the `scss:defaults` part, rules in `scss:rules`. CSS files use `var(--brand-<name>)`.
-- Colours, based on Flexoki, are Leonardo's design choice: don't change them unless asked. `paper` for page, navbar and footer; `ink` for text; `red` for page titles and links; `teal` and `cyan` for code and the home background; `paper-dark` for the home buttons on hover. The home background is an SVG in `homepage.css` that can't read them: change its two colours by hand.
+- Built on Quarto's `cosmo`, with a light and a dark theme. The site follows the visitor's device, and a switch in the navbar (floating on Home) changes it. In `_quarto.yml`, `theme` needs both `light` and `dark` lists, with `brand` last in each, so `styles.scss` can use `$brand-<name>`.
+- Quarto compiles `styles.scss` once per theme. Choose a colour with `if($dark-mode, <dark>, <light>)`; `null` as the light value keeps Quarto's own. Don't name a variable `$dark`: Bootstrap uses it.
+- In `styles.scss`, variables go in the `scss:defaults` part, rules in `scss:rules`. CSS files use `var(--site-<name>)`, which changes with the theme; `var(--brand-<name>)` doesn't.
+- Light colours, based on Flexoki, are Leonardo's design choice: don't change them unless asked. `paper` for page, navbar and footer; `ink` for text; `red` for page titles and links; `teal` and `cyan` for code and the home background; `sand` for the home buttons on hover.
+- Dark colours are the `dark-<name>` ones, all official Flexoki values. The home background is an SVG in `homepage.css`, once per theme, that can't read the colours: change them by hand.
 - Don't set `primary` in `_brand.yml` without checking: Quarto's blue elements, such as note callouts and buttons, depend on it.
-- R plots: `.Rprofile` sets the background, text and grid of ggplot2 (4.0 or later) and the background of base R plots. The colours of the data series are ggplot2's own.
+- R plots: `.Rprofile` sets the background, text and grid of ggplot2 (4.0 or later) and the background of base R plots. They're images with the light colours, in both themes. The colours of the data series are ggplot2's own.
 - Fonts are self-hosted: Cooper Hewitt (sans-serif) for headings and interface, Charter (serif) for the main content, mononoki for code. Cooper Hewitt has weights 100, normal and bold only (bold is the Semibold file); `h6` uses 100.
 - `license/index.qmd` credits the fonts, palette, logo and patterns. If one changes, tell Leonardo that the page needs an update.
 

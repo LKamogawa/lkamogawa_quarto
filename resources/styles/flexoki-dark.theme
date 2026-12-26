@@ -1,0 +1,164 @@
+{
+  "text-styles": {
+    "Alert": {
+      "selected-text-color": "#f07178",
+      "text-color": "#d14d41",
+      "background-color": null
+    },
+    "Annotation": {
+      "selected-text-color": "#d4d0ab",
+      "text-color": "#878580",
+      "background-color": null
+    },
+    "Attribute": {
+      "selected-text-color": "#00e0e0",
+      "text-color": "#66a0c8",
+      "background-color": null
+    },
+    "BaseN": {
+      "selected-text-color": "#d4d0ab",
+      "text-color": "#8b7ec8",
+      "background-color": null
+    },
+    "BuiltIn": {
+      "selected-text-color": "#abe338",
+      "text-color": "#66a0c8",
+      "background-color": null
+    },
+    "Char": {
+      "selected-text-color": "#abe338",
+      "text-color": "#3aa99f",
+      "background-color": null
+    },
+    "Comment": {
+      "italic": true,
+      "selected-text-color": "#f8f8f2",
+      "text-color": "#878580",
+      "background-color": null
+    },
+    "CommentVar": {
+      "selected-text-color": "#ffd700",
+      "text-color": "#d0a215",
+      "background-color": null
+    },
+    "Constant": {
+      "selected-text-color": "#ffd700",
+      "text-color": "#d0a215",
+      "background-color": null
+    },
+    "ControlFlow": {
+      "bold": true,
+      "selected-text-color": "#ffa07a",
+      "text-color": "#879a39",
+      "background-color": null
+    },
+    "DataType": {
+      "selected-text-color": "#ffa07a",
+      "text-color": "#879a39",
+      "background-color": null
+    },
+    "DecVal": {
+      "selected-text-color": "#d4d0ab",
+      "text-color": "#8b7ec8",
+      "background-color": null
+    },
+    "Documentation": {
+      "selected-text-color": "#f8f8f2",
+      "text-color": "#878580",
+      "background-color": null
+    },
+    "Error": {
+      "selected-text-color": "#f07178",
+      "text-color": "#d14d41",
+      "underline": true,
+      "background-color": null
+    },
+    "Extension": {
+      "bold": true,
+      "selected-text-color": "#00e0e0",
+      "text-color": "#66a0c8",
+      "background-color": null
+    },
+    "Float": {
+      "selected-text-color": "#d4d0ab",
+      "text-color": "#8b7ec8",
+      "background-color": null
+    },
+    "Function": {
+      "selected-text-color": "#ffa07a",
+      "text-color": "#da702c",
+      "background-color": null
+    },
+    "Import": {
+      "selected-text-color": "#abe338",
+      "text-color": "#d14d41",
+      "background-color": null
+    },
+    "Information": {
+      "selected-text-color": "#d4d0ab",
+      "text-color": "#878580",
+      "background-color": null
+    },
+    "Keyword": {
+      "bold": true,
+      "selected-text-color": "#ffa07a",
+      "text-color": "#879a39",
+      "background-color": null
+    },
+    "Normal": {
+      "selected-text-color": "#f8f8f2",
+      "text-color": "#cecdc3",
+      "background-color": null
+    },
+    "Operator": {
+      "selected-text-color": "#ffa07a",
+      "text-color": "#878580",
+      "background-color": null
+    },
+    "Other": {
+      "selected-text-color": "#00e0e0",
+      "text-color": "#66a0c8",
+      "background-color": null
+    },
+    "Preprocessor": {
+      "selected-text-color": "#dcc6e0",
+      "text-color": "#ce5d97",
+      "background-color": null
+    },
+    "RegionMarker": {
+      "background-color": null,
+      "selected-text-color": "#00e0e0",
+      "text-color": "#66a0c8"
+    },
+    "SpecialChar": {
+      "selected-text-color": "#abe338",
+      "text-color": "#3aa99f",
+      "background-color": null
+    },
+    "SpecialString": {
+      "selected-text-color": "#abe338",
+      "text-color": "#3aa99f",
+      "background-color": null
+    },
+    "String": {
+      "selected-text-color": "#abe338",
+      "text-color": "#3aa99f",
+      "background-color": null
+    },
+    "Variable": {
+      "selected-text-color": "#00e0e0",
+      "text-color": "#66a0c8",
+      "background-color": null
+    },
+    "VerbatimString": {
+      "selected-text-color": "#abe338",
+      "text-color": "#3aa99f",
+      "background-color": null
+    },
+    "Warning": {
+      "selected-text-color": "#dcc6e0",
+      "text-color": "#da702c",
+      "background-color": null
+    }
+  }
+}
