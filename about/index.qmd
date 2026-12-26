@@ -3,6 +3,7 @@ title: "About"
 description: "About the blog and more."
 aliases:
   - about.html
+  - /about.html
 toc: false
 repo-actions: false
 comments: false
