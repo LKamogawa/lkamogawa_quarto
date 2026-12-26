@@ -1,0 +1,41 @@
+# The look of the website: colours and fonts, defined only here.
+# styles.scss uses them as $brand-<name>, CSS files as var(--brand-<name>),
+# and R plots through .Rprofile.
+
+color:
+  # Based on Flexoki (https://stephango.com/flexoki)
+  palette:
+    red: "#e60033"        # titles and links
+    teal: "#0f766e"       # code, home background
+    cyan: "#06b6d4"       # code background, home background
+    paper: "#fffcf0"      # page, navbar and footer background
+    paper-dark: "#e6e4d9" # home buttons on hover
+    ink: "#100f0f"        # text
+  foreground: ink
+  background: paper
+
+typography:
+  fonts:
+    - family: CooperHewitt
+      source: file
+      files:
+        - {path: resources/fonts/CooperHewitt/CooperHewitt-Thin.woff, weight: 100, style: normal}
+        - {path: resources/fonts/CooperHewitt/CooperHewitt-ThinItalic.woff, weight: 100, style: italic}
+        - {path: resources/fonts/CooperHewitt/CooperHewitt-Book.woff, weight: 400, style: normal}
+        - {path: resources/fonts/CooperHewitt/CooperHewitt-BookItalic.woff, weight: 400, style: italic}
+        - {path: resources/fonts/CooperHewitt/CooperHewitt-Semibold.woff, weight: 700, style: normal}
+        - {path: resources/fonts/CooperHewitt/CooperHewitt-SemiboldItalic.woff, weight: 700, style: italic}
+    - family: Charter
+      source: file
+      files:
+        - {path: resources/fonts/Charter/charter_regular.woff2, weight: 400, style: normal}
+        - {path: resources/fonts/Charter/charter_italic.woff2, weight: 400, style: italic}
+        - {path: resources/fonts/Charter/charter_bold.woff2, weight: 700, style: normal}
+        - {path: resources/fonts/Charter/charter_bold_italic.woff2, weight: 700, style: italic}
+    - family: mononoki
+      source: file
+      files:
+        - {path: resources/fonts/mononoki/mononoki-Regular.woff2, weight: 400, style: normal}
+        - {path: resources/fonts/mononoki/mononoki-Italic.woff2, weight: 400, style: italic}
+        - {path: resources/fonts/mononoki/mononoki-Bold.woff2, weight: 700, style: normal}
+        - {path: resources/fonts/mononoki/mononoki-BoldItalic.woff2, weight: 700, style: italic}

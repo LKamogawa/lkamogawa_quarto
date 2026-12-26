@@ -24,8 +24,9 @@ Leonardo Kamogawa's personal website and professional blog, https://lkamogawa.co
 | --- | --- |
 | Site settings, navbar, footer, default page options | `_quarto.yml` |
 | Reusable values, used with `{{< var name >}}` in page text (doesn't work in YAML links) | `_variables.yml` |
-| Theme: colours, fonts, code, titles, links | `resources/styles/styles.scss` |
-| `@font-face` rules, loaded on every page | `resources/styles/fonts.css` |
+| Colours and font files, the only place to define them | `_brand.yml` |
+| How the theme uses them: page, code, titles, links | `resources/styles/styles.scss` |
+| Colours of R plots, read from `_brand.yml` | `.Rprofile` |
 | Home page only: background, card, buttons | `resources/styles/homepage.css` |
 | Defaults for every post | `blog/_metadata.yml` |
 | Page to test styles, with the files it embeds | `blog/00-theme_page/` |
@@ -37,8 +38,11 @@ Leonardo Kamogawa's personal website and professional blog, https://lkamogawa.co
 
 ### Theme
 
-- Built on Quarto's `cosmo`, light mode only. Variables go in the `scss:defaults` part of `styles.scss`, rules in `scss:rules`.
-- Colours: cream paper `rgb(255, 252, 240)` for page, navbar and footer; near-black text `rgb(16, 15, 15)`; hanko red `rgb(230, 0, 51)` for page titles and links; teal `rgb(15, 118, 110)` and cyan `rgb(6, 182, 212)` for code and the home background. The palette is based on Flexoki.
+- Built on Quarto's `cosmo`, light mode only. In `_quarto.yml`, keep `brand` last in `theme` (so `styles.scss` can use `$brand-<name>`) and `light:` under `project: brand` (without it, Quarto adds a dark mode).
+- In `styles.scss`, variables go in the `scss:defaults` part, rules in `scss:rules`. CSS files use `var(--brand-<name>)`.
+- Colours, based on Flexoki, are Leonardo's design choice: don't change them unless asked. `paper` for page, navbar and footer; `ink` for text; `red` for page titles and links; `teal` and `cyan` for code and the home background; `paper-dark` for the home buttons on hover. The home background is an SVG in `homepage.css` that can't read them: change its two colours by hand.
+- Don't set `primary` in `_brand.yml` without checking: Quarto's blue elements, such as note callouts and buttons, depend on it.
+- R plots: `.Rprofile` sets the background, text and grid of ggplot2 (4.0 or later) and the background of base R plots. The colours of the data series are ggplot2's own.
 - Fonts are self-hosted: Cooper Hewitt (sans-serif) for headings and interface, Charter (serif) for the main content, mononoki for code. Cooper Hewitt has weights 100, normal and bold only (bold is the Semibold file); `h6` uses 100.
 - `license/index.qmd` credits the fonts, palette, logo and patterns. If one changes, tell Leonardo that the page needs an update.
 
@@ -64,7 +68,7 @@ Leonardo Kamogawa's personal website and professional blog, https://lkamogawa.co
 - Prefer, in this order: Quarto options, SCSS variables, rules in `styles.scss`. Use `homepage.css` only for the home page.
 - Quarto publishes `.md` files as pages. `README.md`, `CLAUDE.md` and names starting with `_` or `.` are skipped, so start the name of any other notes file with `_`.
 - `$code-annotation-higlight-bg` and `$code-annotation-higlight-color` look misspelled, but are actuals Quarto's own names.
-- `blog/` has `freeze: true`: for posts with executed code, a full render reuses the results stored in `_freeze/`, **including the old text**. After any change to such a post, text or code, first render it alone (`quarto render blog/<name>/index.qmd`), then do the full render. Commit `_freeze/` too.
+- `blog/` has `freeze: auto`: a full render runs a post's R code again only when the post's own file changed, and otherwise reuses the results in `_freeze/`. After changing the colours in `_brand.yml`, `.Rprofile` or a data file, render each post with plots alone (`quarto render blog/<name>/index.qmd`), then do the full render. Commit `_freeze/` too.
 - The Quarto skills come from the `quarto@posit-dev-skills` plugin. If they're missing on a new device, run `claude plugin marketplace add posit-dev/skills --scope project` and `claude plugin install quarto@posit-dev-skills --scope project`. This file wins over the skills, for example on who writes alt text.
 
 ## Checking a change

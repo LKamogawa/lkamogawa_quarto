@@ -1,6 +1,8 @@
 project:
   type: website
   output-dir: _site
+  brand:
+    light: _brand.yml # without "light", Quarto adds a dark mode too
   preview:
     port: 4815
 
@@ -73,9 +75,7 @@ website:
 
 format:
   html:
-    theme: [cosmo, resources/styles/styles.scss]
-    css: 
-      - resources/styles/fonts.css
+    theme: [cosmo, resources/styles/styles.scss, brand] # brand last, so styles.scss can use its colours
     toc: true
     toc-location: left
     smooth-scroll: true

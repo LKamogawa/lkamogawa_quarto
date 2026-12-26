@@ -1,13 +1,13 @@
 /*-- scss:defaults --*/
 
-// Colors
-$red: rgb(230, 0, 51) !default;
-$outer: rgb(15, 118, 110);
-$inner: rgb(6, 182, 212);
-$paper: rgb(255, 252, 240);
-$text: rgb(16, 15, 15);
+// Colors: defined in _brand.yml
+$red: $brand-red;
+$outer: $brand-teal;
+$inner: $brand-cyan;
+$paper: $brand-paper;
+$text: $brand-ink;
 
-// Fonts
+// Fonts: the files are listed in _brand.yml
 $font-family-sans-serif: "CooperHewitt", sans-serif !default;
 $font-family-serif: "Charter", serif !default;
 $font-family-monospace: "mononoki", monospace !default;
@@ -39,12 +39,6 @@ $code-annotation-higlight-color: $code-block-border-left;
 $btn-code-copy-color-active: $red;
 
 /*-- scss:rules --*/
-
-// The palette as CSS variables, for homepage.css
-:root {
-  --site-red: #{$red};
-  --site-paper: #{$paper};
-}
 
 // (Sub)Titles and (sub)sections
 h1.title {
@@ -109,4 +103,9 @@ a:hover {
 // Space between the About block and the section below it
 div.quarto-about-trestles {
   margin-bottom: 2rem;
+}
+
+// Quotes with a caption: aligned to the left, like the simple ones
+figure.quarto-float-quo blockquote {
+  text-align: left;
 }

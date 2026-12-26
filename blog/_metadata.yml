@@ -5,4 +5,4 @@ author: Leonardo Kamogawa
 date-format: iso
 
 execute:
-  freeze: true
+  freeze: auto
