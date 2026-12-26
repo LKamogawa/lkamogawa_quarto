@@ -15,6 +15,7 @@ $font-family-sans-serif: "CooperHewitt", sans-serif !default;
 $font-family-serif: "Charter", serif !default;
 $font-family-monospace: "mononoki", monospace !default;
 $font-size-base: 1.1rem !default;
+$web-font-path: false; // cosmo loads a Google font that this site doesn't use
 
 // Page colors
 $navbar-bg: $paper;

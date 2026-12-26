@@ -21,6 +21,9 @@ listing:
   feed:  
     categories: [R]
 draft: false
+format:
+  html:
+    html-math-method: plain # no maths here: skip a 220 KB library
 ---
 
 Here I write *professionally* about data, programming, technology and job related subjects.

@@ -99,10 +99,27 @@ They're in `_brand.yml`, for the light and the dark theme. After changing a colo
 
 Update one thing at a time. After each update, render the cheat sheet on its own as a test (`quarto render blog/cheat-sheet/index.qmd`), then the whole site. Check it and Home, and commit.
 
-- **Quarto:** install the new version, then change it in `_quarto.yml` (`quarto-required`) and in this file. Check that the dates and the reading time still show in the cheat sheet.
+- **Quarto:** install the new version, then change it in `_quarto.yml` (`quarto-required`) and in this file. Check that the dates and the reading time still show in the cheat sheet. If something broke, see "If an update breaks something".
 - **New R package in a post:** in R, `renv::install("name")`, use it in the post, then `renv::snapshot()`.
 - **Update the R packages:** `renv::update()`, render, then `renv::snapshot()`. To undo it before the snapshot: `renv::restore()`.
 - **R:** install the new version with `rig`, run `renv::restore()`, then `renv::snapshot()`, and change it in this file.
+
+### If an update breaks something
+
+First, go back: install the old version again. The site stays as it was.
+
+These are the parts that Quarto doesn't have by itself. Each one can be removed on its own, and the rest of the site keeps working:
+
+| Part | To remove it | What I lose |
+| --- | --- | --- |
+| Reading time of posts | `reading-time.lua` and `template-partials` in `blog/_metadata.yml` | It still shows in the list of posts |
+| Modified date | `pre-render` in `_quarto.yml` | I write `date-modified` by hand |
+| Dark R plots | the "ggplot2 plots" part of `.Rprofile`, and `r-plots.html` in `blog/_metadata.yml` | Plots are light in both themes, and have no hover text |
+| Colours of charts | `echarts-theme.html` in `blog/_metadata.yml` | Charts get the look of `echarts4r` |
+| Colours of interactive tables | the "reactable" part of `.Rprofile` | Tables can't be read in the dark theme: each one needs its own `theme` |
+| Axiom and Assumption | `math-types.lua` in `blog/_metadata.yml` | Those two cross-references |
+
+After changing `.Rprofile`, render each post with plots or tables on its own.
 
 ### Old posts after an update
 

@@ -19,6 +19,7 @@ listing:
   fields: [title]
 format:
   html:
+    html-math-method: plain # no maths here: skip a 220 KB library
     page-layout: full
     body-classes: hide-title
     css: resources/styles/homepage.css

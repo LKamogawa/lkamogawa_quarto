@@ -4,7 +4,7 @@ project:
   type: website
   output-dir: _site
   brand: _brand.yml
-  pre-render: resources/scripts/modified-dates.ts # `date-modified` of posts
+  pre-render: resources/scripts/modified-dates.R # `date-modified` of posts
   preview:
     port: 4815
 

@@ -24,6 +24,9 @@ Leonardo Kamogawa's personal website and blog, https://lkamogawa.com, made with 
 ## Versions
 
 - Quarto is fixed by `quarto-required` in `_quarto.yml`, R and its packages by `renv.lock`. Don't update them unless asked. Steps in `README.md`.
+- Leonardo wants as little custom code as possible, so that updates don't break the site. Use what Quarto offers first. If you add a custom part, it must be removable on its own: add it to "If an update breaks something" in `README.md`.
+- Project scripts are in R: Quarto 1.13 changes how it runs TypeScript.
+- Home and Blog have `html-math-method: plain`: remove it if they get maths.
 - `renv` is active in this folder: a package a post needs must be installed with `renv::install()` and saved with `renv::snapshot()`.
 - One `renv.lock` for the whole site, by Leonardo's choice. After an update, don't render old posts on their own: that runs their code with the new versions. Fix for a broken one in `README.md`.
 - `.Rprofile` doesn't load the personal `~/.Rprofile`, so every computer gives the same result.
@@ -43,7 +46,7 @@ Leonardo Kamogawa's personal website and blog, https://lkamogawa.com, made with 
 | Look of `echarts4r` charts | `resources/js/echarts-theme.html` |
 | Defaults for posts | `blog/_metadata.yml` |
 | Cheat sheet, to test styles and as a reference for posts | `blog/cheat-sheet/` |
-| Writes `date-modified` in changed posts, before a full render | `resources/scripts/modified-dates.ts` |
+| Writes `date-modified` in changed posts, before a full render | `resources/scripts/modified-dates.R` |
 | Axiom and Assumption, which Quarto doesn't have | `resources/lua/math-types.lua` |
 | Reading time of posts, and the title block that shows it | `resources/lua/reading-time.lua`, `resources/templates/title-metadata.html` |
 | Logo and favicon | `resources/img/kamogawa_hanko.svg` |
