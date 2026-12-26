@@ -2,6 +2,28 @@
   position: relative;
 }
 
+/* The card and the buttons are centred between the top of the page and the
+footer. The space above and below is equal, with room for the pattern credit */
+#quarto-content > main.content {
+  grid-row: 1 / -1; /* also cover the empty row Quarto keeps at the bottom */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+#quarto-content > main.content > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+#listing-home-list {
+  padding-bottom: 0;
+}
+
 .business-card {
   aspect-ratio: 1.65 / 1;
   box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
