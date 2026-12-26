@@ -17,7 +17,7 @@ The `_` at the start of this file's name keeps Quarto from publishing it as a pa
 
 ## Smaller cleanup
 
-- [ ] **Two addresses for the same site.** `lkamogawa.com` and `www.lkamogawa.com` both answer, without a redirect or a canonical link. Redirect `www` to the main address in Cloudflare. The business card shows the `www` one, so it must keep working.
+- [x] **Two addresses for the same site.** `lkamogawa.com` and `www.lkamogawa.com` both answer, without a redirect or a canonical link. Redirect `www` to the main address in Cloudflare. The business card shows the `www` one, so it must keep working. Done with a Redirect Rule in Cloudflare; it needs the `www` DNS record and custom domain to stay.
 - [x] **`/about/` gives a 404.** The page is at `/about/about`, while the blog is at `/blog/`. Renaming the files to `about/index.qmd` and `license/index.qmd` would match, with `aliases` for the old addresses.
 - [x] **Repeated colours.** The palette is typed by hand in `styles.scss` and again in `homepage.css`. CSS custom properties defined once in `styles.scss` could serve both. Now defined in `_brand.yml`, which R plots use too.
 - [x] **Link hover colour.** `a:hover` uses `!important` with the normal red, which overrides the darker `$link-hover-color`. Keep one of them.
@@ -26,7 +26,7 @@ The `_` at the start of this file's name keeps Quarto from publishing it as a pa
 - [x] **Repeated contact details.** Tested: `{{< var >}}` doesn't work in the links of `_quarto.yml` or of the About template (it's printed as plain text), so they stay repeated.
 - [x] **Images from other sites.** Decided: the 404 cat, the Quarto logo and the licence icons keep loading from their original URLs.
 - [x] **Theme page: online or not?** Decided: drafts stay `unlinked`, so the page is online at `/blog/00-theme_page/`, but nothing links to it.
-- [ ] **Theme page: broken link.** Its text links to `/custom`, which gives a 404. Leonardo fixes the link.
+- [x] **Theme page: broken link.** Its text links to `/custom`, which gives a 404. Leonardo fixes the link.
 - [x] **Theme page: missing cases.** It doesn't test tables, equations, block quotes, margin content, executed R code, or the custom Video and Quote cross-references. Add them before the first real post.
 - [x] **Text edits can be missed in posts with R code.** `freeze: true` in `blog/_metadata.yml` makes a full render reuse the old text until the post is rendered alone. `freeze: auto` renders a post again whenever its file changes.
 - [x] **Plots have a white background.** It stands out on the cream page. Set a transparent or cream background for R plots.
